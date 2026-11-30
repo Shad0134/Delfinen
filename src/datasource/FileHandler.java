@@ -25,6 +25,7 @@ public class FileHandler {
         System.out.println("ToDo: gem til filen: " + fileName);
         ArrayList<Medlem> list = svømmere.getMedlemmer();
 
+
         for (Medlem m : list){
 
             output.println(
@@ -53,13 +54,12 @@ public class FileHandler {
             String[] opdeler = line.split(";");
             String Name = opdeler[0];
             String Address = opdeler[1];
-            int membershipNumber = Integer.parseInt(opdeler[2]);
-            String ActivityType = opdeler[3];
-            LocalDate birthday = LocalDate.parse(opdeler[4]);
-            ActivityType activity = Domain.ActivityType.valueOf(opdeler[5]);
-            LocalDate registrationsDate = LocalDate.parse(opdeler[6]);
+            int memberShipId = Integer.parseInt(opdeler[2]);
+            LocalDate birthday = LocalDate.parse(opdeler[3]);
+            ActivityType activity = Domain.ActivityType.valueOf(opdeler[4]);
+            LocalDate registrationsDate = LocalDate.parse(opdeler[5]);
 
-            result.addMedlem(Name, Address, birthday, activity, registrationsDate);
+            result.loadMedlem(Name, Address, memberShipId, birthday, activity, registrationsDate);
         }
         input.close();
         return result;

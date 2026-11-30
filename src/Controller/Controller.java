@@ -4,16 +4,20 @@ package Controller;
 import Domain.ActivityType;
 import Domain.Medlem;
 import Domain.SvømmeKlub;
+import datasource.FileHandler;
 
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Controller {
 
     private SvømmeKlub svømmeKlub;
+    private FileHandler fileHandler;
 
     public Controller() {
         svømmeKlub = new SvømmeKlub();
+        this.fileHandler = new FileHandler("svømmer.txt");
     }
 
     public ArrayList<Medlem> getMedlemmer() {
@@ -23,8 +27,37 @@ public class Controller {
     public void addMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato){
         svømmeKlub.addMedlem(name, address,birthdate, activityType, registrationDato);
     }
-    public void removeMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato){
-        svømmeKlub.addMedlem(name, address,birthdate, activityType, registrationDato);
+    public void removeMedlem(String name){
+        svømmeKlub.removeMedlem(name);
+    }
+
+    public ArrayList<Medlem> passivMedem(){
+       return svømmeKlub.getPassives();
+    }
+    public ArrayList<Medlem> Senior(){
+        return svømmeKlub.getSeniorSvømmeres();
+    }
+    public ArrayList<Medlem> ungdom(){
+        return svømmeKlub.getUngdomSvømmeres();
+    }
+    public ArrayList<Medlem>over60År(){
+        return svømmeKlub.getOver60Års();
+    }
+    public ArrayList<Medlem>aktiv(){
+        return svømmeKlub.getAktive();
+    }
+    public void findMedlem(int memberIde){
+        svømmeKlub.findMedlemById(memberIde);
+    }
+
+
+
+    public boolean saveMedlem() throws FileNotFoundException {
+        return fileHandler.saveSwimmerToFile( svømmeKlub);
+    }
+
+    public void readFile() throws FileNotFoundException {
+        svømmeKlub = fileHandler.readSwimmerFromFile();
     }
 
 }

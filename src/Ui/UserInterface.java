@@ -5,10 +5,13 @@ import Controller.Controller;
 import Domain.ActivityType;
 import Domain.Medlem;
 
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.zip.DataFormatException;
 
 public class UserInterface {
 
@@ -28,7 +31,8 @@ public class UserInterface {
             System.out.println("2 : remove Medlem");
             System.out.println("3 : Find Medlem");
             System.out.println("4 : List Over medlemer");
-
+            System.out.println("5 : afslut programet");
+            System.out.println(">");
 
 
             String input = scanner.nextLine();
@@ -43,71 +47,206 @@ public class UserInterface {
                     FindMedlem();
                     break;
                 case "4":
-                   ListOverMedlemer();
-                   break;
+                    ListOverMedlemer();
+                    break;
+                case "5":
+                    exit = true;
+                    break;
             }
         }
     }
 
 
-     public void addMedlem() {
-         System.out.println("her kan du operete en ny medlem");
-         System.out.println("hvad er fuld navn : ");
-         String name ;
-         name = scanner.nextLine();
+    public void addMedlem() {
+        System.out.println("her kan du operete en ny medlem");
+        String name;
+        while (true) {
 
-         System.out.println("hvad er adressen");
-         String address;
-         address = scanner.nextLine();
+            try {
 
-         System.out.println("hvad er fødselsdag dato");
-         LocalDate birthdate;
-         DateTimeFormatter formatter1 = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-         birthdate = LocalDate.parse(scanner.nextLine(), formatter1);
+                System.out.println("hvad er fuld navn : ");
+                name = scanner.nextLine();
+                if (name.isEmpty() || name.matches("[-+]?\\d+")) {
+                    throw new IllegalArgumentException("indput skal ikke være tom eller et tal");
+                }
+                break;
 
-         System.out.println("typen af aktivity");
-         System.out.println("PASSIVE,\n" +
-                 "    AKTIV,\n" +
-                 "    RESTANCE,\n" +
-                 "    MOTIONIST,\n" +
-                 "    KONKURRENCESVØMMER,\n" +
-                 "    SENIOR,\n" +
-                 "    JUNIOR,");
-         ActivityType activityType;
-         activityType = ActivityType.valueOf(scanner.nextLine());
+            } catch (IllegalArgumentException exception) {
+                System.out.println(exception.getMessage());
 
-         System.out.println(" hvad er registrering ");
-         LocalDate registrationDato;
-         DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            }
+        }
+        String address;
 
-         registrationDato= LocalDate.parse(scanner.nextLine(),formatter2);
+        while (true)
+            try {
+                System.out.println("hvad er adressen");
+                address = scanner.nextLine();
+                if (address.isEmpty() || address.matches("[-+]?\\d+")) {
+                    throw new IllegalArgumentException("indput skal ikke være tom eller et tal");
+                }
+                break;
+            } catch (IllegalArgumentException exception) {
+                System.out.println(exception.getMessage());
+            }
 
-         controller.addMedlem(name, address,birthdate, activityType, registrationDato);
-        for (Medlem medlem : controller.getMedlemmer())
-         System.out.println(" name : "+medlem.getName()+" , adress: "+medlem.getAddress()+" , medlemnummer: "+medlem.getMembershipNumber()+" , activiti type: "+medlem.getActivityType()+" , registrering dato "+medlem.getRegistrationDato());
-}
+        LocalDate birthdate;
+        while (true) {
 
-     public void removeMedlem() {
+            try {
 
-}
+                System.out.println("hvad er fødselsdag dato (dd-MM-yyyy)");
 
-      public void FindMedlem() {
+                DateTimeFormatter formatter1 = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+                birthdate = LocalDate.parse(scanner.nextLine(), formatter1);
 
-}
-public void ListOverMedlemer(){
-    System.out.println(" her er der liste over alle mdlemer ");
-        for (Medlem medlem : controller.getMedlemmer()){
-            System.out.print(medlem.getName());
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("datoen skal være dd-MM-yyyy");
+            }
+        }
+        ActivityType activityType;
+
+        while (true) {
+
+            System.out.println("typen af aktivity");
+            System.out.println("1:PASSIVE");
+            System.out.println("2:RESTANCE");
+            System.out.println("3:MOTIONIST");
+            System.out.println("4:KONKURRENCESVØMMER");
+            System.out.println("5:SENIOR");
+            System.out.println("6:JUNIOR");
+            String inPut = scanner.nextLine();
+            switch (inPut) {
+                case "passive", "PASSIVE", "1", "Passive" -> {
+                    activityType = ActivityType.PASSIVE;
+                    System.out.println("PASSIVE");
+                }
+
+                case "RESTANCE", "restance", "Restance", "2" -> {
+                    activityType = ActivityType.RESTANCE;
+                    System.out.println("RESTANCE");
+                }
+
+                case "MOTIONIST", "motionist", "Motionist", "3" -> {
+                    activityType = ActivityType.MOTIONIST;
+                    System.out.println("MOTIONIST");
+                }
+                case "KONKURRENCESVØMMER", "Konkurrencesvømmer", "konkurrencesvømmer", "4" -> {
+                    activityType = ActivityType.KONKURRENCESVØMMER;
+                    System.out.println("KONKURRENCESVØMMER");
+                }
+                case "SENIOR", "senior", "Senior", "5" -> {
+                    activityType = ActivityType.SENIOR;
+                    System.out.println("SENIOR");
+                }
+                case "JUNIOR", "Junior", "junior", "6" -> {
+                    activityType = ActivityType.JUNIOR;
+                    System.out.println("JUNIOR");
+                }
+                default -> {
+                    System.out.println("Indtast et valg fra listen");
+                    continue;
+                }
+
+            }
+            ;
+            break;
+
         }
 
 
-}
+        LocalDate registrationDato;
+        while (true) {
+
+            try {
 
 
-      public void startProgram() {
-    System.out.println("hej");
-    menu();
- }
+                System.out.println(" hvad er registreringdato (dd-MM-yyyy)");
+
+                DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+                registrationDato = LocalDate.parse(scanner.nextLine(), formatter2);
+                break;
+            } catch (DateTimeParseException e) {
+                System.out.println("datoen skal være dd-MM-yyyy");
+            }
+
+        }
+        controller.addMedlem(name, address, birthdate, activityType, registrationDato);
+        for (Medlem medlem : controller.getMedlemmer())
+            System.out.println(" name : " + medlem.getName() + " , adress: " + medlem.getAddress() + " , medlemnummer: " + medlem.getMembershipNumber() + " , activiti type: " + medlem.getActivityType() + " , registrering dato " + medlem.getRegistrationDato());
+    }
+
+    public void removeMedlem() {
+        System.out.println("skriv medlem navn for at slette medlem i listen");
+        ArrayList<Medlem> list = new ArrayList<>();
+        String searchingNavn;
+
+        searchingNavn = scanner.nextLine();
+
+        for (Medlem medlem : controller.getMedlemmer()) {
+            if (medlem.getName().equalsIgnoreCase(searchingNavn)) {
+                list.add(medlem);
+            }
+        }
+        if (list.isEmpty()) {
+            System.out.println("medlem findes ikke");
+        } else if (list.size() > 1) {
+            for (Medlem medlem : list) {
+                System.out.println("navn: "+medlem.getName()+" | adresse: "+medlem.getAddress()+" | medlem nummer: "+medlem.getMembershipNumber());
+            }
+            System.out.println("skriv medlem ide på medlemet");
+            int medlemNummer;
+            medlemNummer = scanner.nextInt();
+            for (Medlem medlem : list) {
+                if (medlem.getMembershipNumber() == medlemNummer) {
+
+                    controller.removeMedlem(medlem.getName());
+                    System.out.println(medlem.getName() + " Er slettet i listen");
+                }
+            }
+        } else if(list.size()==1) {
+            controller.removeMedlem(list.get(0).getName());
+            System.out.println(list.get(0).getName()+ " er slettet i listen");
+
+        }
+
+
+    }
+
+
+    public void FindMedlem() {
+        System.out.println("indtast  venligst medlems navn ");
+        String navn;
+        navn = scanner.nextLine();
+
+        for (Medlem medlem : controller.getMedlemmer()) {
+            if (medlem.getName().equalsIgnoreCase(navn)) {
+                System.out.println("medlem navn: " + medlem.getName() + " medlems nummer: " + medlem.getMembershipNumber() + " aktivitis type: " + medlem.getActivityType());
+                return;
+            }
+        }
+        System.out.println("medlem er ikke fundet");
+    }
+
+    public void ListOverMedlemer() {
+        System.out.println(" her er der liste over alle mdlemer ");
+        for (Medlem medlem : controller.getMedlemmer()) {
+            System.out.println("Medlem nummer: " + medlem.getMembershipNumber() + "| name: " + medlem.getName() + "| aktiviti type " + medlem.getActivityType());
+        }
+
+
+    }
+
+
+    public void startProgram() throws FileNotFoundException {
+        System.out.println("venligst vælg fra menuen");
+
+        controller.readFile();
+        menu();
+        controller.saveMedlem();
+    }
 
 // TODO: Indtast medlemsoplysninger
 // TODO: Vis alle medlemmer

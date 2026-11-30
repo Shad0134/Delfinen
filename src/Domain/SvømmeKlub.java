@@ -14,15 +14,29 @@ public class SvømmeKlub {
         nextMemberId = 1;
     }
 
-    public void addMedlem(String name, String address,LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
+    public int getNextMemberId() {
+        return nextMemberId;
+    }
+
+    public void setNextMemberId(int nextMemberId) {
+        this.nextMemberId = nextMemberId;
+    }
+
+    public void loadMedlem(String name, String address, int memberShipId, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
+        Medlem medlem = new Medlem(name, address, memberShipId, birthdate, activityType, registrationDato);
+        medlemmer.add(medlem);
+        nextMemberId = Math.max(nextMemberId, memberShipId + 1);
+    }
+
+    public void addMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
         Medlem medlem = new Medlem(name, address,nextMemberId,birthdate, activityType, registrationDato);
         medlemmer.add(medlem);
         nextMemberId++;
     }
 
-    public boolean removeMedlem(int membershipNumber){
+    public boolean removeMedlem(String name){
         for (Medlem medlem : medlemmer){
-            if (medlem.getMembershipNumber()==membershipNumber){
+            if (medlem.getName().equalsIgnoreCase(name)){
                 medlemmer.remove(medlem);
                 return true;
             }
@@ -46,10 +60,10 @@ public class SvømmeKlub {
         return list;
     }
 
-    private ArrayList<Medlem> getAktive() {
+    public ArrayList<Medlem>getAktive() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType()== ActivityType.AKTIV){
+            if (medlem.getActivityType()!= ActivityType.PASSIVE){
                 list.add(medlem);
             }
         }
@@ -97,8 +111,13 @@ public class SvømmeKlub {
 
 
     public Medlem findMedlemById(int memberId) {
-        // TODO: Find medlem via medlemsnummer
-        throw new UnsupportedOperationException("TODO");
+        Medlem serchingMedlem=null;
+        for (Medlem medlem : medlemmer){
+            if (medlem.getMembershipNumber()==memberId){
+               serchingMedlem=medlem;
+            }
+        }
+        return serchingMedlem;
     }
 
     // TODO: Sørg for unikke medlemsnumre
