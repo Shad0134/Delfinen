@@ -5,6 +5,7 @@ import Domain.ActivityType;
 import Domain.Medlem;
 import Domain.SvømmeKlub;
 import datasource.FileHandler;
+import Domain.medlemsBetaling;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
@@ -30,8 +31,7 @@ public class Controller {
     public void removeMedlem(String name){
         svømmeKlub.removeMedlem(name);
     }
-
-    public ArrayList<Medlem> passivMedem(){
+    public ArrayList<Medlem> passivMedlem(){
        return svømmeKlub.getPassives();
     }
     public ArrayList<Medlem> Senior(){
@@ -49,15 +49,26 @@ public class Controller {
     public void findMedlem(int memberIde){
         svømmeKlub.findMedlemById(memberIde);
     }
-
-
-
     public boolean saveMedlem() throws FileNotFoundException {
-        return fileHandler.saveSwimmerToFile( svømmeKlub);
+        return fileHandler.saveSwimmerToFile(svømmeKlub);
     }
-
     public void readFile() throws FileNotFoundException {
         svømmeKlub = fileHandler.readSwimmerFromFile();
+    }
+    public double getTotalIndkomst() {
+
+        System.out.println("Antal medlemmer: "
+                + svømmeKlub.getMedlemmer().size());
+
+        for (Medlem medlem : svømmeKlub.getMedlemmer()) {
+            System.out.println(
+                    medlem.getName() + " - "
+                            + medlem.getActivityType() + " - "
+                            + medlem.age()
+            );
+        }
+
+        return svømmeKlub.totalIndkomst();
     }
 
 }

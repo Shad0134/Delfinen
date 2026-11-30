@@ -53,7 +53,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getUngdomSvømmeres() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType()== ActivityType.AKTIV && medlem.age() < 18) {
+            if (medlem.getActivityType() != ActivityType.PASSIVE && medlem.age() < 18) {
                 list.add(medlem);
             }
         }
@@ -63,7 +63,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem>getAktive() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType()!= ActivityType.PASSIVE){
+            if (medlem.getActivityType() != ActivityType.PASSIVE){
                 list.add(medlem);
             }
         }
@@ -73,7 +73,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getPassives() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType()== ActivityType.PASSIVE){
+            if (medlem.getActivityType() == ActivityType.PASSIVE){
                 list.add(medlem);
             }
         }
@@ -84,7 +84,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getSeniorSvømmeres() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType()== ActivityType.AKTIV && medlem.age() >= 18&&medlem.age()<60) {
+            if (medlem.getActivityType() != ActivityType.PASSIVE && medlem.age() >= 18&&medlem.age()<60) {
                 list.add(medlem);
             }
         }
@@ -95,7 +95,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getOver60Års() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType()== ActivityType.AKTIV && medlem.age() >= 60) {
+            if (medlem.getActivityType() != ActivityType.PASSIVE && medlem.age() >= 60) {
                 list.add(medlem);
             }
         }
@@ -118,6 +118,16 @@ public class SvømmeKlub {
             }
         }
         return serchingMedlem;
+    }
+
+    public double totalIndkomst() {
+        double totalindkomst = 0;
+
+        for(Medlem medlem : medlemmer){
+            totalindkomst += medlem.beregnKontingent();
+        }
+
+        return totalindkomst;
     }
 
     // TODO: Sørg for unikke medlemsnumre

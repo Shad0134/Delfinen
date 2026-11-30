@@ -32,6 +32,7 @@ public class UserInterface {
             System.out.println("3 : Find Medlem");
             System.out.println("4 : List Over medlemer");
             System.out.println("5 : afslut programet");
+            System.out.println("6 : totalindkomst for svømmeklubben");
             System.out.println(">");
 
 
@@ -52,6 +53,10 @@ public class UserInterface {
                 case "5":
                     exit = true;
                     break;
+                case "6":
+                    totalIndkomst();
+                    break;
+
             }
         }
     }
@@ -150,7 +155,7 @@ public class UserInterface {
                 }
 
             }
-            ;
+
             break;
 
         }
@@ -175,7 +180,8 @@ public class UserInterface {
         }
         controller.addMedlem(name, address, birthdate, activityType, registrationDato);
         for (Medlem medlem : controller.getMedlemmer())
-            System.out.println(" name : " + medlem.getName() + " , adress: " + medlem.getAddress() + " , medlemnummer: " + medlem.getMembershipNumber() + " , activiti type: " + medlem.getActivityType() + " , registrering dato " + medlem.getRegistrationDato());
+            System.out.println(" name : " + medlem.getName() + " , adress: " + medlem.getAddress() + " , medlemnummer: " +
+                    medlem.getMembershipNumber() + " , activiti type: " + medlem.getActivityType() + " , registrering dato " + medlem.getRegistrationDato());
     }
 
     public void removeMedlem() {
@@ -239,7 +245,11 @@ public class UserInterface {
 
     }
 
+    public void totalIndkomst(){
 
+        System.out.println("Svømmeklubens indtjeninger: " + controller.getTotalIndkomst());
+
+    }
     public void startProgram() throws FileNotFoundException {
         System.out.println("venligst vælg fra menuen");
 

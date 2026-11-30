@@ -33,6 +33,32 @@ public class Medlem {
         return age;
     }
 
+    public int beregnKontingent() {
+
+        int alder = age();
+
+        if (activityType == ActivityType.PASSIVE) {
+            return PaymentTerms.PASSIVT.getPrice();
+        }
+
+        if (activityType == ActivityType.MOTIONIST ||
+                activityType == ActivityType.KONKURRENCESVØMMER ||
+                activityType == ActivityType.AKTIV ||
+                activityType == ActivityType.JUNIOR ||
+                activityType == ActivityType.SENIOR) {
+
+            if (alder < 18) {
+                return PaymentTerms.UNGDOMSSVØMMERE.getPrice();
+            } else if (alder < 60) {
+                return PaymentTerms.SENIORSVØMMERE.getPrice();
+            } else {
+                return PaymentTerms.OVER60ÅR.getPrice();
+            }
+        }
+
+        throw new IllegalArgumentException("Ugyldig aktivitetstype");
+    }
+
 
     public String getName() {
         return name;

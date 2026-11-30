@@ -24,22 +24,9 @@ public class medlemsBetaling {
         this.paymentDeadline = beregnBetalingsFrist(medlem.getRegistrationDato());
 
     }
+
     public LocalDate beregnBetalingsFrist(LocalDate registrationDato){
         return registrationDato.plusYears(1);
-    }
-
-    public double totalIndkomst() {
-        double totalPris = 0;
-        double ungdommesPris = 0;
-        double senioresPris = 0;
-        double passivesPris = 0;
-        double over60ÅrsPris = 0;
-        ungdommesPris = ungdommesPris + svømmeKlub.getUngdomSvømmeres().size() * PaymentTerms.UNGDOMSSVØMMERE.getPrice();
-        senioresPris = senioresPris + (svømmeKlub.getSeniorSvømmeres()).size() * PaymentTerms.SENIORSVØMMERE.getPrice();
-        passivesPris = passivesPris + svømmeKlub.getPassives().size() * PaymentTerms.PASSIVT.getPrice();
-        over60ÅrsPris = over60ÅrsPris + svømmeKlub.getOver60Års().size() * PaymentTerms.OVER60ÅR.getPrice();
-        totalPris = totalPris + ungdommesPris + senioresPris + passivesPris + over60ÅrsPris;
-        return totalPris;
     }
 
     public PaymentTerms getPaymentTerms() {
