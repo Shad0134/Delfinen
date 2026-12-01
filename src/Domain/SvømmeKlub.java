@@ -28,22 +28,30 @@ public class SvømmeKlub {
         nextMemberId = Math.max(nextMemberId, memberShipId + 1);
     }
 
-    public void addMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
-        Medlem medlem = new Medlem(name, address,nextMemberId,birthdate, activityType, registrationDato);
+
+    public Medlem addMedlem(String name, String address,
+                            LocalDate birthdate, ActivityType activityType,
+                            LocalDate registrationDato) {
+
+        Medlem medlem = new Medlem(name, address, nextMemberId,
+                birthdate, activityType, registrationDato);
+
         medlemmer.add(medlem);
         nextMemberId++;
+
+        return medlem;
     }
 
-    public boolean removeMedlem(String name){
-        for (Medlem medlem : medlemmer){
-            if (medlem.getName().equalsIgnoreCase(name)){
+
+    public boolean removeMedlem(String name) {
+        for (Medlem medlem : medlemmer) {
+            if (medlem.getName().equalsIgnoreCase(name)) {
                 medlemmer.remove(medlem);
                 return true;
             }
         }
         return false;
     }
-
 
 
     public ArrayList<Medlem> getMedlems() {
@@ -60,10 +68,10 @@ public class SvømmeKlub {
         return list;
     }
 
-    public ArrayList<Medlem>getAktive() {
+    public ArrayList<Medlem> getAktive() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType() != ActivityType.PASSIVE){
+            if (medlem.getActivityType() != ActivityType.PASSIVE) {
                 list.add(medlem);
             }
         }
@@ -73,7 +81,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getPassives() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType() == ActivityType.PASSIVE){
+            if (medlem.getActivityType() == ActivityType.PASSIVE) {
                 list.add(medlem);
             }
         }
@@ -84,7 +92,7 @@ public class SvømmeKlub {
     public ArrayList<Medlem> getSeniorSvømmeres() {
         ArrayList<Medlem> list = new ArrayList<>();
         for (Medlem medlem : medlemmer) {
-            if (medlem.getActivityType() != ActivityType.PASSIVE && medlem.age() >= 18&&medlem.age()<60) {
+            if (medlem.getActivityType() != ActivityType.PASSIVE && medlem.age() >= 18 && medlem.age() < 60) {
                 list.add(medlem);
             }
         }
@@ -108,13 +116,11 @@ public class SvømmeKlub {
     }
 
 
-
-
     public Medlem findMedlemById(int memberId) {
-        Medlem serchingMedlem=null;
-        for (Medlem medlem : medlemmer){
-            if (medlem.getMembershipNumber()==memberId){
-               serchingMedlem=medlem;
+        Medlem serchingMedlem = null;
+        for (Medlem medlem : medlemmer) {
+            if (medlem.getMembershipNumber() == memberId) {
+                serchingMedlem = medlem;
             }
         }
         return serchingMedlem;
@@ -123,7 +129,7 @@ public class SvømmeKlub {
     public double totalIndkomst() {
         double totalindkomst = 0;
 
-        for(Medlem medlem : medlemmer){
+        for (Medlem medlem : medlemmer) {
             totalindkomst += medlem.beregnKontingent();
         }
 
@@ -131,4 +137,37 @@ public class SvømmeKlub {
     }
 
     // TODO: Sørg for unikke medlemsnumre
+
+    public ArrayList<Medlem> getJuniorKonkurrencesvømmere() {
+
+        ArrayList<Medlem> juniorer = new ArrayList<>();
+
+        for (Medlem medlem : medlemmer) {
+
+            if (medlem.getActivityType() == ActivityType.KONKURRENCESVØMMER
+                    && medlem.age() < 18) {
+
+                juniorer.add(medlem);
+            }
+        }
+
+        return juniorer;
+    }
+
+    public ArrayList<Medlem> getSeniorKonkurrencesvømmere() {
+
+        ArrayList<Medlem> seniorer = new ArrayList<>();
+
+        for (Medlem medlem : medlemmer) {
+
+            if (medlem.getActivityType() == ActivityType.KONKURRENCESVØMMER
+                    && medlem.age() >= 18) {
+
+                seniorer.add(medlem);
+            }
+        }
+
+        return seniorer;
+    }
 }
+

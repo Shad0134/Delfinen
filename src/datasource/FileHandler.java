@@ -11,7 +11,8 @@ import java.io.PrintStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
-
+import Domain.SvømmeDisciplin;
+import java.util.StringJoiner;
 
 public class FileHandler {
     private String fileName;
@@ -20,27 +21,36 @@ public class FileHandler {
         this.fileName = fileName;
     }
 
-    public boolean saveSwimmerToFile(SvømmeKlub svømmere) throws FileNotFoundException{
+
+    public boolean saveSwimmerToFile(SvømmeKlub svømmere)
+            throws FileNotFoundException {
+
         PrintStream output = new PrintStream(new File(fileName));
         System.out.println("ToDo: gem til filen: " + fileName);
+
         ArrayList<Medlem> list = svømmere.getMedlemmer();
 
+        for (Medlem m : list) {
 
-        for (Medlem m : list){
+            StringJoiner discipliner = new StringJoiner(",");
+
+            for (SvømmeDisciplin disciplin : m.getDiscipliner()) {
+                discipliner.add(disciplin.name());
+            }
 
             output.println(
-                            m.getName() + ";" +
+                    m.getName() + ";" +
                             m.getAddress() + ";" +
                             m.getMembershipNumber() + ";" +
                             m.getBirthdate() + ";" +
                             m.getActivityType() + ";" +
-                            m.getRegistrationDato()
+                            m.getRegistrationDato() + ";" +
+                            discipliner
             );
-
         }
+
         output.close();
         return true;
-
     }
 
     public SvømmeKlub readSwimmerFromFile() throws FileNotFoundException {
@@ -60,6 +70,21 @@ public class FileHandler {
             LocalDate registrationsDate = LocalDate.parse(opdeler[5]);
 
             result.loadMedlem(Name, Address, memberShipId, birthday, activity, registrationsDate);
+
+            if (opdeler.length > 6 && !opdeler[6].isBlank()) {
+
+                Medlem medlem = result.findMedlemById(memberShipId);
+
+                String[] discipliner = opdeler[6].split(",");
+
+                for (String disciplinNavn : discipliner) {
+                    SvømmeDisciplin disciplin =
+                            SvømmeDisciplin.valueOf(disciplinNavn.trim());
+
+                    medlem.addDisciplin(disciplin);
+                }
+            }
+
         }
         input.close();
         return result;

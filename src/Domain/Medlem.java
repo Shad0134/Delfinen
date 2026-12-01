@@ -3,6 +3,7 @@ package Domain;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.ArrayList;
 
 public class Medlem {
 
@@ -12,6 +13,7 @@ public class Medlem {
     private LocalDate birthdate;
     private ActivityType activityType;
     private LocalDate registrationDato;
+    private ArrayList<SvømmeDisciplin> discipliner = new ArrayList<>();
 
 
     public Medlem(String name, String adresse, int membershipNumber, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
@@ -87,5 +89,27 @@ public class Medlem {
     public boolean isPaid() {
         return false;
     }
+
+
+    public void addDisciplin(SvømmeDisciplin disciplin) {
+
+        if (activityType != ActivityType.KONKURRENCESVØMMER) {
+            throw new IllegalStateException(
+                    "Kun konkurrencesvømmere kan have discipliner");
+        }
+
+        if (disciplin == null) {
+            throw new IllegalArgumentException("Ugyldig disciplin");
+        }
+
+        if (!discipliner.contains(disciplin)) {
+            discipliner.add(disciplin);
+        }
+    }
+
+    public ArrayList<SvømmeDisciplin> getDiscipliner() {
+        return new ArrayList<>(discipliner);
+    }
+
 }
 

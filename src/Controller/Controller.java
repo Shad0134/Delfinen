@@ -25,9 +25,15 @@ public class Controller {
         return svømmeKlub.getMedlemmer();
     }
 
-    public void addMedlem(String name, String address, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato){
-        svømmeKlub.addMedlem(name, address,birthdate, activityType, registrationDato);
+
+    public Medlem addMedlem(String name, String address,
+                            LocalDate birthdate, ActivityType activityType,
+                            LocalDate registrationDato) {
+
+        return svømmeKlub.addMedlem(
+                name, address, birthdate, activityType, registrationDato);
     }
+
     public void removeMedlem(String name){
         svømmeKlub.removeMedlem(name);
     }
@@ -69,6 +75,14 @@ public class Controller {
         }
 
         return svømmeKlub.totalIndkomst();
+    }
+
+    public ArrayList<Medlem> getJuniorKonkurrencesvømmere() {
+        return svømmeKlub.getJuniorKonkurrencesvømmere();
+    }
+
+    public ArrayList<Medlem> getSeniorKonkurrencesvømmere() {
+        return svømmeKlub.getSeniorKonkurrencesvømmere();
     }
 
 }

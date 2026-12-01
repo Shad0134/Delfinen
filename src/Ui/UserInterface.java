@@ -4,6 +4,7 @@ package Ui;
 import Controller.Controller;
 import Domain.ActivityType;
 import Domain.Medlem;
+import Domain.SvømmeDisciplin;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
@@ -33,6 +34,8 @@ public class UserInterface {
             System.out.println("4 : List Over medlemer");
             System.out.println("5 : afslut programet");
             System.out.println("6 : totalindkomst for svømmeklubben");
+            System.out.println("7 : Vis juniorhold");
+            System.out.println("8 : Vis seniorhold");
             System.out.println(">");
 
 
@@ -55,6 +58,13 @@ public class UserInterface {
                     break;
                 case "6":
                     totalIndkomst();
+                    break;
+                case "7":
+                    visJuniorhold();
+                    break;
+
+                case "8":
+                    visSeniorhold();
                     break;
 
             }
@@ -178,10 +188,24 @@ public class UserInterface {
             }
 
         }
-        controller.addMedlem(name, address, birthdate, activityType, registrationDato);
-        for (Medlem medlem : controller.getMedlemmer())
-            System.out.println(" name : " + medlem.getName() + " , adress: " + medlem.getAddress() + " , medlemnummer: " +
-                    medlem.getMembershipNumber() + " , activiti type: " + medlem.getActivityType() + " , registrering dato " + medlem.getRegistrationDato());
+
+        ArrayList<SvømmeDisciplin> valgteDiscipliner = new ArrayList<>();
+
+        if (activityType == ActivityType.KONKURRENCESVØMMER) {
+            valgteDiscipliner = vælgDiscipliner();
+        }
+
+        Medlem nytMedlem = controller.addMedlem(
+                name, address, birthdate, activityType, registrationDato);
+
+        for (SvømmeDisciplin disciplin : valgteDiscipliner) {
+            nytMedlem.addDisciplin(disciplin);
+        }
+
+        System.out.println("Medlemmet er oprettet!");
+        System.out.println("Medlemsnummer: " + nytMedlem.getMembershipNumber());
+        System.out.println("Discipliner: " + nytMedlem.getDiscipliner());
+
     }
 
     public void removeMedlem() {
@@ -244,6 +268,99 @@ public class UserInterface {
 
 
     }
+
+    public void visJuniorhold() {
+
+        System.out.println("JUNIORHOLD");
+
+        ArrayList<Medlem> juniorer =
+                controller.getJuniorKonkurrencesvømmere();
+
+        visHold(juniorer);
+    }
+
+    public void visSeniorhold() {
+
+        System.out.println("SENIORHOLD");
+
+        ArrayList<Medlem> seniorer =
+                controller.getSeniorKonkurrencesvømmere();
+
+        visHold(seniorer);
+    }
+
+    private void visHold(ArrayList<Medlem> hold) {
+
+        if (hold.isEmpty()) {
+            System.out.println("Ingen konkurrencesvømmere på holdet.");
+            return;
+        }
+
+        for (Medlem medlem : hold) {
+
+            System.out.println("Navn: " + medlem.getName());
+            System.out.println("Alder: " + medlem.age());
+            System.out.println("Medlemsnr: "
+                    + medlem.getMembershipNumber());
+
+            System.out.println("Discipliner:");
+
+            for (SvømmeDisciplin disciplin : medlem.getDiscipliner()) {
+                System.out.println("- " + disciplin);
+            }
+        }
+
+    }
+
+    private ArrayList<SvømmeDisciplin> vælgDiscipliner() {
+
+        ArrayList<SvømmeDisciplin> valgte = new ArrayList<>();
+
+        while (true) {
+            System.out.println("Vælg svømmedisciplin:");
+            System.out.println("1: Butterfly");
+            System.out.println("2: Crawl");
+            System.out.println("3: Rygcrawl");
+            System.out.println("4: Brystsvømning");
+            System.out.println("0: Færdig");
+
+            String valg = scanner.nextLine();
+            SvømmeDisciplin disciplin;
+
+            switch (valg) {
+                case "1":
+                    disciplin = SvømmeDisciplin.BUTTERFLY;
+                    break;
+                case "2":
+                    disciplin = SvømmeDisciplin.CRAWL;
+                    break;
+                case "3":
+                    disciplin = SvømmeDisciplin.RYGCRAWL;
+                    break;
+                case "4":
+                    disciplin = SvømmeDisciplin.BRYSTSVØMNING;
+                    break;
+                case "0":
+                    if (valgte.isEmpty()) {
+                        System.out.println("Vælg mindst én disciplin.");
+                        continue;
+                    }
+                    return valgte;
+                default:
+                    System.out.println("Ugyldigt valg.");
+                    continue;
+            }
+
+            if (!valgte.contains(disciplin)) {
+                valgte.add(disciplin);
+                System.out.println(disciplin + " tilføjet.");
+            } else {
+                System.out.println("Disciplinen er allerede valgt.");
+            }
+        }
+    }
+
+
 
     public void totalIndkomst(){
 
