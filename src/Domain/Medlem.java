@@ -33,16 +33,13 @@ public class Medlem {
     }
 
     public int age() {
-
         int age;
         age = Period.between(birthdate,LocalDate.now()).getYears();
         return age;
     }
 
     public int beregnKontingent() {
-
         int alder = age();
-
         if (activityType == ActivityType.PASSIVE) {
             return PaymentTerms.PASSIVT.getPrice();
         }
@@ -52,7 +49,6 @@ public class Medlem {
                 activityType == ActivityType.AKTIV ||
                 activityType == ActivityType.JUNIOR ||
                 activityType == ActivityType.SENIOR) {
-
             if (alder < 18) {
                 return PaymentTerms.UNGDOMSSVØMMERE.getPrice();
             } else if (alder < 60) {
@@ -61,10 +57,8 @@ public class Medlem {
                 return PaymentTerms.OVER60ÅR.getPrice();
             }
         }
-
         throw new IllegalArgumentException("Ugyldig aktivitetstype");
     }
-
 
     public String getName() {
         return name;
@@ -101,7 +95,6 @@ public class Medlem {
     public void setBetaling(medlemsBetaling betaling){
         this.betaling = betaling;
     }
-
 
     public void addDisciplin(SvømmeDisciplin disciplin) {
 

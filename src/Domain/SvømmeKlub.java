@@ -28,23 +28,17 @@ public class SvømmeKlub {
         nextMemberId = Math.max(nextMemberId, memberShipId + 1);
     }
 
+    public ArrayList<Medlem> getRestance() {
+        ArrayList<Medlem> restance = new ArrayList<>();
 
-    // DENNE METODE SKAL LAVES HERINDE!
+        for (Medlem medlem : getMedlemmer()) {
+            if (!medlem.isPaid()) {
+                restance.add(medlem);
+            }
+        }
+        return restance;
 
-//    public ArrayList<Medlem> getRestance() {
-//        ArrayList<Medlem> restance = new ArrayList<>();
-//
-//        for (Medlem medlem : svømmeKlub.getMedlemmer()) {
-//            if (isNotPaid()) {
-//
-//                restance.add(medlem);
-//
-//
-//            }
-//        }
-//        return restance;
-//
-//    }
+    }
 
 
     public Medlem addMedlem(String name, String address,

@@ -10,18 +10,6 @@ public class medlemsBetaling {
     private boolean isPaid;
     private LocalDate paymentDeadline;
 
-
-//    public medlemsBetaling(Medlem medlem, PaymentTerms paymentTerms, LocalDate dateOfPayment, ActivityType activityType, boolean isPaid, SvømmeKlub svømmeKlub) {
-//        this.paymentTerms = paymentTerms;
-//        this.dateOfPayment = dateOfPayment;
-//        this.activityType = activityType;
-//        this.isPaid = false;
-//        this.svømmeKlub = svømmeKlub;
-//        this.medlem = medlem;
-//        this.paymentDeadline = beregnBetalingsFrist(medlem.getRegistrationDato());
-//
-//    }
-
     public medlemsBetaling(Medlem medlem) {
         this.medlem = medlem;
         this.isPaid = false;

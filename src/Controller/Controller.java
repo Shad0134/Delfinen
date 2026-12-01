@@ -52,8 +52,9 @@ public class Controller {
     public ArrayList<Medlem>aktiv(){
         return svømmeKlub.getAktive();
     }
-    public void findMedlem(int memberIde){
-        svømmeKlub.findMedlemById(memberIde);
+
+    public Medlem findMedlem(int memberIde){
+        return svømmeKlub.findMedlemById(memberIde);
     }
     public boolean saveMedlem() throws FileNotFoundException {
         return fileHandler.saveSwimmerToFile(svømmeKlub);
@@ -66,15 +67,25 @@ public class Controller {
         System.out.println("Antal medlemmer: "
                 + svømmeKlub.getMedlemmer().size());
 
-        for (Medlem medlem : svømmeKlub.getMedlemmer()) {
-            System.out.println(
-                    medlem.getName() + " - "
-                            + medlem.getActivityType() + " - "
-                            + medlem.age()
-            );
+        return svømmeKlub.totalIndkomst();
+    }
+
+    public boolean registerBetaling(int memberId){
+
+        Medlem medlemsId = findMedlem(memberId);
+
+        if(medlemsId == null){
+            return false;
         }
 
-        return svømmeKlub.totalIndkomst();
+        medlemsBetaling paid = medlemsId.getBetaling();
+
+        if(paid.isPaid()){
+            return true;
+        }else{
+            paid.registerPayment();
+            return true;
+        }
     }
 
     public ArrayList<Medlem> getJuniorKonkurrencesvømmere() {
