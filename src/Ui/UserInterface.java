@@ -262,10 +262,14 @@ public class UserInterface {
 
     public void ListOverMedlemer() {
         System.out.println(" her er der liste over alle mdlemer ");
+        System.out.println("------------------------------");
         for (Medlem medlem : controller.getMedlemmer()) {
-            System.out.println("Medlem nummer: " + medlem.getMembershipNumber() + "| name: " + medlem.getName() + "| aktiviti type " + medlem.getActivityType());
+            System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
+            System.out.println("Navn: " + medlem.getName());
+            System.out.println("Aktivitetstype : " + medlem.getActivityType());
+            System.out.println("Kontingent: " + medlem.beregnKontingent() + "kr.");
+            System.out.println("------------------------------");
         }
-
 
     }
 
@@ -373,6 +377,13 @@ public class UserInterface {
         controller.readFile();
         menu();
         controller.saveMedlem();
+    }
+
+    public void visKontingenter() {
+        for(Medlem medlem : controller.getMedlemmer()){
+            System.out.println(medlem.getName() + "\n" + medlem.beregnKontingent());
+
+        }
     }
 
 // TODO: Indtast medlemsoplysninger
