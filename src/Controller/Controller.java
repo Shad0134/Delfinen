@@ -6,6 +6,7 @@ import Domain.Medlem;
 import Domain.SvømmeKlub;
 import datasource.FileHandler;
 import Domain.medlemsBetaling;
+import Domain.SvømmeDisciplin;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
@@ -95,5 +96,20 @@ public class Controller {
     public ArrayList<Medlem> getSeniorKonkurrencesvømmere() {
         return svømmeKlub.getSeniorKonkurrencesvømmere();
     }
+
+    public void registrerTræningsTid(int medlemsnummer,
+                                     SvømmeDisciplin disciplin,
+                                     double tid,
+                                     LocalDate dato) {
+
+        Medlem medlem = svømmeKlub.findMedlemById(medlemsnummer);
+
+        if (medlem == null) {
+            throw new IllegalArgumentException("Medlem findes ikke");
+        }
+
+        medlem.registrerTræningsTid(disciplin, tid, dato);
+    }
+
 
 }

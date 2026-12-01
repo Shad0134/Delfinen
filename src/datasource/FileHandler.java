@@ -3,6 +3,7 @@ package datasource;
 import Domain.ActivityType;
 import Domain.Medlem;
 import Domain.SvømmeKlub;
+import Domain.TræningsResultat;
 
 
 import java.io.File;
@@ -30,12 +31,25 @@ public class FileHandler {
 
         ArrayList<Medlem> list = svømmere.getMedlemmer();
 
+
         for (Medlem m : list) {
 
             StringJoiner discipliner = new StringJoiner(",");
 
             for (SvømmeDisciplin disciplin : m.getDiscipliner()) {
                 discipliner.add(disciplin.name());
+            }
+
+            StringJoiner resultater = new StringJoiner("|");
+
+            for (TræningsResultat resultat :
+                    m.getBedsteTræningsresultater()) {
+
+                resultater.add(
+                        resultat.getSvømmeDisciplin().name() + "," +
+                                resultat.getSvømmeTid() + "," +
+                                resultat.getDato()
+                );
             }
 
             output.println(
@@ -45,7 +59,8 @@ public class FileHandler {
                             m.getBirthdate() + ";" +
                             m.getActivityType() + ";" +
                             m.getRegistrationDato() + ";" +
-                            discipliner
+                            discipliner + ";" +
+                            resultater
             );
         }
 
@@ -53,24 +68,33 @@ public class FileHandler {
         return true;
     }
 
+
     public SvømmeKlub readSwimmerFromFile() throws FileNotFoundException {
+
         Scanner input = new Scanner(new File(fileName));
         SvømmeKlub result = new SvømmeKlub();
-        while (input.hasNextLine()){
+
+        while (input.hasNextLine()) {
+
             String line = input.nextLine();
-            if(line.isBlank()){
+
+            if (line.isBlank()) {
                 continue;
             }
-            String[] opdeler = line.split(";");
+
+            String[] opdeler = line.split(";", -1);
+
             String Name = opdeler[0];
             String Address = opdeler[1];
             int memberShipId = Integer.parseInt(opdeler[2]);
             LocalDate birthday = LocalDate.parse(opdeler[3]);
-            ActivityType activity = Domain.ActivityType.valueOf(opdeler[4]);
+            ActivityType activity = ActivityType.valueOf(opdeler[4]);
             LocalDate registrationsDate = LocalDate.parse(opdeler[5]);
 
-            result.loadMedlem(Name, Address, memberShipId, birthday, activity, registrationsDate);
+            result.loadMedlem(Name, Address, memberShipId,
+                    birthday, activity, registrationsDate);
 
+            // Først indlæser vi svømmedisciplinerne
             if (opdeler.length > 6 && !opdeler[6].isBlank()) {
 
                 Medlem medlem = result.findMedlemById(memberShipId);
@@ -78,6 +102,7 @@ public class FileHandler {
                 String[] discipliner = opdeler[6].split(",");
 
                 for (String disciplinNavn : discipliner) {
+
                     SvømmeDisciplin disciplin =
                             SvømmeDisciplin.valueOf(disciplinNavn.trim());
 
@@ -85,7 +110,28 @@ public class FileHandler {
                 }
             }
 
+            if (opdeler.length > 7 && !opdeler[7].isBlank()) {
+
+                Medlem medlem = result.findMedlemById(memberShipId);
+
+                String[] resultater = opdeler[7].split("\\|");
+
+                for (String resultatTekst : resultater) {
+
+                    String[] dele = resultatTekst.split(",");
+
+                    SvømmeDisciplin disciplin =
+                            SvømmeDisciplin.valueOf(dele[0].trim());
+
+                    double tid = Double.parseDouble(dele[1]);
+
+                    LocalDate dato = LocalDate.parse(dele[2]);
+
+                    medlem.registrerTræningsTid(disciplin, tid, dato);
+                }
+            }
         }
+
         input.close();
         return result;
     }

@@ -14,6 +14,7 @@ public class Medlem {
     private ActivityType activityType;
     private LocalDate registrationDato;
     private ArrayList<SvømmeDisciplin> discipliner = new ArrayList<>();
+    private ArrayList<TræningsResultat> bedsteTræningsresultater = new ArrayList<>();
     private medlemsBetaling betaling;
 
 
@@ -76,6 +77,10 @@ public class Medlem {
         return membershipNumber;
     }
 
+    public ArrayList<TræningsResultat> getBedsteTræningsresultater() {
+        return new ArrayList<>(bedsteTræningsresultater);
+    }
+
     public LocalDate getBirthdate() {
         return birthdate;
     }
@@ -114,6 +119,45 @@ public class Medlem {
 
     public ArrayList<SvømmeDisciplin> getDiscipliner() {
         return new ArrayList<>(discipliner);
+    }
+
+    public void registrerTræningsTid(SvømmeDisciplin disciplin,
+                                     double tid, LocalDate dato) {
+
+        if (activityType != ActivityType.KONKURRENCESVØMMER) {
+            throw new IllegalArgumentException(
+                    "Medlemmet er ikke konkurrencesvømmer");
+        }
+
+        if (!discipliner.contains(disciplin)) {
+            throw new IllegalArgumentException(
+                    "Svømmeren er ikke tilmeldt disciplinen");
+        }
+
+        if (!Double.isFinite(tid) || tid <= 0 || dato == null) {
+            throw new IllegalArgumentException(
+                    "Ugyldig tid eller dato");
+        }
+
+        TræningsResultat nytResultat =
+                new TræningsResultat(this, disciplin, tid, dato);
+
+        for (int i = 0; i < bedsteTræningsresultater.size(); i++) {
+
+            TræningsResultat gammeltResultat =
+                    bedsteTræningsresultater.get(i);
+
+            if (gammeltResultat.getSvømmeDisciplin() == disciplin) {
+
+                if (tid < gammeltResultat.getSvømmeTid()) {
+                    bedsteTræningsresultater.set(i, nytResultat);
+                }
+
+                return;
+            }
+        }
+
+        bedsteTræningsresultater.add(nytResultat);
     }
 
 }

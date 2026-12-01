@@ -36,6 +36,7 @@ public class UserInterface {
             System.out.println("6 : totalindkomst for svømmeklubben");
             System.out.println("7 : Vis juniorhold");
             System.out.println("8 : Vis seniorhold");
+            System.out.println("9 : Registrer træningstid");
             System.out.println(">");
 
 
@@ -65,6 +66,9 @@ public class UserInterface {
 
                 case "8":
                     visSeniorhold();
+                    break;
+                case "9":
+                    registrerTræningsTid();
                     break;
 
             }
@@ -394,4 +398,67 @@ public class UserInterface {
 
 // TODO: Indtast medlemsoplysninger
 // TODO: Vis alle medlemmer
+
+    public void registrerTræningsTid() {
+
+        try {
+            System.out.println("Indtast medlemsnummer:");
+            int medlemsnummer =
+                    Integer.parseInt(scanner.nextLine());
+
+            System.out.println("Vælg disciplin:");
+            System.out.println("1: Butterfly");
+            System.out.println("2: Crawl");
+            System.out.println("3: Rygcrawl");
+            System.out.println("4: Brystsvømning");
+
+            int valg = Integer.parseInt(scanner.nextLine());
+
+            SvømmeDisciplin disciplin;
+
+            switch (valg) {
+                case 1:
+                    disciplin = SvømmeDisciplin.BUTTERFLY;
+                    break;
+                case 2:
+                    disciplin = SvømmeDisciplin.CRAWL;
+                    break;
+                case 3:
+                    disciplin = SvømmeDisciplin.RYGCRAWL;
+                    break;
+                case 4:
+                    disciplin = SvømmeDisciplin.BRYSTSVØMNING;
+                    break;
+                default:
+                    System.out.println("Ugyldig disciplin.");
+                    return;
+            }
+
+            System.out.println("Indtast tid i sekunder:");
+            double tid = Double.parseDouble(
+                    scanner.nextLine().replace(",", "."));
+
+            System.out.println("Indtast dato (dd-MM-yyyy):");
+
+            DateTimeFormatter formatter =
+                    DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+            LocalDate dato = LocalDate.parse(
+                    scanner.nextLine(), formatter);
+
+            controller.registrerTræningsTid(
+                    medlemsnummer, disciplin, tid, dato);
+
+            System.out.println("Træningstid registreret!");
+            System.out.println(
+                    "Kun hurtigere tider erstatter den bedste tid.");
+
+        } catch (DateTimeParseException e) {
+            System.out.println("Ugyldig dato. Brug dd-MM-yyyy.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fejl: " + e.getMessage());
+        }
+    }
+
 }
