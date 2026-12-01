@@ -14,16 +14,20 @@ public class Medlem {
     private ActivityType activityType;
     private LocalDate registrationDato;
     private ArrayList<SvømmeDisciplin> discipliner = new ArrayList<>();
+    private medlemsBetaling betaling;
 
 
-    public Medlem(String name, String adresse, int membershipNumber, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
+    public Medlem(String name, String adresse, int membershipNumber, LocalDate birthdate,
+                  ActivityType activityType, LocalDate registrationDato) {
         this.name = name;
         this.address = adresse;
         this.membershipNumber = membershipNumber;
         this.birthdate = birthdate;
         this.activityType = activityType;
         this.registrationDato = registrationDato;
+        this.betaling = new medlemsBetaling(this);
     }
+
 
     public Medlem(medlemsType medlemsType, ActivityType activityType, LocalDate now) {
     }
@@ -87,7 +91,15 @@ public class Medlem {
     }
 
     public boolean isPaid() {
-        return false;
+        return betaling.isPaid();
+    }
+
+    public medlemsBetaling getBetaling(){
+        return betaling;
+    }
+
+    public void setBetaling(medlemsBetaling betaling){
+        this.betaling = betaling;
     }
 
 

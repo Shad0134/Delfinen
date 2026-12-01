@@ -29,6 +29,24 @@ public class SvømmeKlub {
     }
 
 
+    // DENNE METODE SKAL LAVES HERINDE!
+
+//    public ArrayList<Medlem> getRestance() {
+//        ArrayList<Medlem> restance = new ArrayList<>();
+//
+//        for (Medlem medlem : svømmeKlub.getMedlemmer()) {
+//            if (isNotPaid()) {
+//
+//                restance.add(medlem);
+//
+//
+//            }
+//        }
+//        return restance;
+//
+//    }
+
+
     public Medlem addMedlem(String name, String address,
                             LocalDate birthdate, ActivityType activityType,
                             LocalDate registrationDato) {

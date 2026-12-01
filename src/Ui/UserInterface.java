@@ -386,6 +386,12 @@ public class UserInterface {
         }
     }
 
+    public void registrerKontingentbetaling(){
+
+        System.out.println("");
+
+    }
+
 // TODO: Indtast medlemsoplysninger
 // TODO: Vis alle medlemmer
 }
