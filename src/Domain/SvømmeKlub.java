@@ -3,6 +3,7 @@ package Domain;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class SvømmeKlub {
 
@@ -204,6 +205,44 @@ public class SvømmeKlub {
         }
 
     }
+
+    public ArrayList<TræningsResultat> getTop5(
+            SvømmeDisciplin disciplin, boolean junior) {
+
+        ArrayList<TræningsResultat> top5 = new ArrayList<>();
+
+        ArrayList<Medlem> hold;
+
+        if (junior) {
+            hold = getJuniorKonkurrencesvømmere();
+        } else {
+            hold = getSeniorKonkurrencesvømmere();
+        }
+
+        for (Medlem medlem : hold) {
+
+            for (TræningsResultat resultat :
+                    medlem.getBedsteTræningsresultater()) {
+
+                if (resultat.getSvømmeDisciplin() == disciplin) {
+                    top5.add(resultat);
+                    break;
+                }
+            }
+        }
+
+        top5.sort(
+                Comparator.comparingDouble(
+                        TræningsResultat::getSvømmeTid)
+        );
+
+        if (top5.size() > 5) {
+            return new ArrayList<>(top5.subList(0, 5));
+        }
+
+        return top5;
+    }
+
 
 }
 

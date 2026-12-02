@@ -5,6 +5,7 @@ import Controller.Controller;
 import Domain.ActivityType;
 import Domain.Medlem;
 import Domain.SvømmeDisciplin;
+import Domain.TræningsResultat;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
@@ -40,6 +41,7 @@ public class UserInterface {
             System.out.println("10 : Registrer kontingentbetaling");
             System.out.println("11 : vis restance");
             System.out.println("12 : Registrer stævneresultat");
+            System.out.println("13 : Vis top 5 svømmere");
             System.out.println(">");
 
             String input = scanner.nextLine();
@@ -80,6 +82,9 @@ public class UserInterface {
                     break;
                 case "12":
                     registrerStævneResultat();
+                    break;
+                case "13":
+                    visTop5();
                     break;
 
             }
@@ -560,5 +565,83 @@ public class UserInterface {
         System.out.println("Stævneresultatet er registreret!");
 
     }
+
+    public void visTop5() {
+
+        System.out.println("Vælg hold:");
+        System.out.println("1: Juniorhold");
+        System.out.println("2: Seniorhold");
+
+        String holdValg = scanner.nextLine();
+
+        boolean junior;
+
+        if (holdValg.equals("1")) {
+            junior = true;
+        } else if (holdValg.equals("2")) {
+            junior = false;
+        } else {
+            System.out.println("Ugyldigt hold.");
+            return;
+        }
+
+        System.out.println("Vælg disciplin:");
+        System.out.println("1: Butterfly");
+        System.out.println("2: Crawl");
+        System.out.println("3: Rygcrawl");
+        System.out.println("4: Brystsvømning");
+
+        String valg = scanner.nextLine();
+
+        SvømmeDisciplin disciplin;
+
+        switch (valg) {
+            case "1":
+                disciplin = SvømmeDisciplin.BUTTERFLY;
+                break;
+            case "2":
+                disciplin = SvømmeDisciplin.CRAWL;
+                break;
+            case "3":
+                disciplin = SvømmeDisciplin.RYGCRAWL;
+                break;
+            case "4":
+                disciplin = SvømmeDisciplin.BRYSTSVØMNING;
+                break;
+            default:
+                System.out.println("Ugyldig disciplin.");
+                return;
+        }
+
+        ArrayList<TræningsResultat> top5 =
+                controller.getTop5(disciplin, junior);
+
+        System.out.println("TOP 5");
+        System.out.println("Hold: " +
+                (junior ? "Junior" : "Senior"));
+        System.out.println("Disciplin: " + disciplin);
+
+        if (top5.isEmpty()) {
+            System.out.println("Ingen træningsresultater fundet.");
+            return;
+        }
+
+        int placering = 1;
+
+        for (TræningsResultat resultat : top5) {
+
+            Medlem medlem = resultat.getMedlem();
+
+            System.out.println(
+                    placering + ". " + medlem.getName()
+                            + " | Medlemsnr: " + medlem.getMembershipNumber()
+                            + " | Tid: " + resultat.getSvømmeTid() + " sek."
+                            + " | Dato: " + resultat.getDato()
+            );
+
+            placering++;
+        }
+    }
+
 
 }

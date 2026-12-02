@@ -7,6 +7,7 @@ import Domain.SvømmeKlub;
 import datasource.FileHandler;
 import Domain.medlemsBetaling;
 import Domain.SvømmeDisciplin;
+import Domain.TræningsResultat;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
@@ -123,5 +124,11 @@ public class Controller {
                 svømmeDisciplin, distance, placering, date, stævnenavn);
     }
 
+
+    public ArrayList<TræningsResultat> getTop5(
+            SvømmeDisciplin disciplin, boolean junior) {
+
+        return svømmeKlub.getTop5(disciplin, junior);
+    }
 
 }
