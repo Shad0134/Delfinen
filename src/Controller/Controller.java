@@ -115,5 +115,13 @@ public class Controller {
         return svømmeKlub.getRestance();
     }
 
+    public void registrerStævneResultat(int medlemsId, double svømmeTid,
+                                         SvømmeDisciplin svømmeDisciplin,
+                                         int distance, int placering,
+                                         LocalDate date, String stævnenavn){
+        svømmeKlub.registrerStævneResultat(medlemsId, svømmeTid,
+                svømmeDisciplin, distance, placering, date, stævnenavn);
+    }
+
 
 }

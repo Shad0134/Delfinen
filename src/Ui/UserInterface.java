@@ -39,6 +39,7 @@ public class UserInterface {
             System.out.println("9 : Registrer træningstid");
             System.out.println("10 : Registrer kontingentbetaling");
             System.out.println("11 : vis restance");
+            System.out.println("12 : Registrer stævneresultat");
             System.out.println(">");
 
             String input = scanner.nextLine();
@@ -76,6 +77,9 @@ public class UserInterface {
                     break;
                 case "11":
                     visRestance();
+                    break;
+                case "12":
+                    registrerStævneResultat();
                     break;
 
             }
@@ -490,6 +494,71 @@ public class UserInterface {
         } catch (IllegalArgumentException e) {
             System.out.println("Fejl: " + e.getMessage());
         }
+
+    }
+
+    public void registrerStævneResultat() {
+
+        System.out.println("Indtast medlemsnummer:");
+        int medlemsnummer = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.println("Vælg disciplin:");
+        System.out.println("1: Butterfly");
+        System.out.println("2: Crawl");
+        System.out.println("3: Rygcrawl");
+        System.out.println("4: Brystsvømning");
+
+        int valg = Integer.parseInt(scanner.nextLine());
+
+        SvømmeDisciplin disciplin;
+
+        switch (valg) {
+            case 1:
+                disciplin = SvømmeDisciplin.BUTTERFLY;
+                break;
+            case 2:
+                disciplin = SvømmeDisciplin.CRAWL;
+                break;
+            case 3:
+                disciplin = SvømmeDisciplin.RYGCRAWL;
+                break;
+            case 4:
+                disciplin = SvømmeDisciplin.BRYSTSVØMNING;
+                break;
+            default:
+                System.out.println("Ugyldig disciplin.");
+                return;
+        }
+
+        System.out.println("Indtast Svømmetid: ");
+        double svømmetid = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.println("Indtast Distance: ");
+        int distance = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.println("Indtast placering: ");
+        int placering = scanner.nextInt();
+        scanner.nextLine();
+
+        System.out.println("Indtast dato (dd-MM-yyyy):");
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+        LocalDate dato = LocalDate.parse(
+                scanner.nextLine(), formatter);
+
+        System.out.println("Indtast Stævnenavn: ");
+        String stævnenavn = scanner.nextLine();
+
+        controller.registrerStævneResultat(medlemsnummer, svømmetid,
+                disciplin, distance, placering, dato, stævnenavn);
+
+        System.out.println("Stævneresultatet er registreret!");
+
     }
 
 }

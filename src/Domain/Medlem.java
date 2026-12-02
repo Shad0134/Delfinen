@@ -15,6 +15,7 @@ public class Medlem {
     private LocalDate registrationDato;
     private ArrayList<SvømmeDisciplin> discipliner = new ArrayList<>();
     private ArrayList<TræningsResultat> bedsteTræningsresultater = new ArrayList<>();
+    private ArrayList<StævneResultat> stævneResultater = new ArrayList<>();
     private medlemsBetaling betaling;
 
 
@@ -97,8 +98,22 @@ public class Medlem {
         return betaling;
     }
 
-    public void setBetaling(medlemsBetaling betaling){
-        this.betaling = betaling;
+    public ArrayList<StævneResultat> getStævneresultater(){
+        return new ArrayList<>(stævneResultater);
+    }
+
+    public void registrerStævneResultat(double svømmeTid, SvømmeDisciplin svømmeDisciplin,
+                                        int distance, int placering, LocalDate date, String stævnenavn){
+
+        if(getActivityType() == ActivityType.KONKURRENCESVØMMER){
+
+            StævneResultat stævneResultat = new StævneResultat(this, svømmeTid, svømmeDisciplin,
+                    distance, placering, date, stævnenavn);
+            stævneResultater.add(stævneResultat);
+
+        }else{
+            throw new IllegalArgumentException("Medlemmet er ikke konkurrencesvømmer");
+        }
     }
 
     public void addDisciplin(SvømmeDisciplin disciplin) {
@@ -158,6 +173,9 @@ public class Medlem {
         }
 
         bedsteTræningsresultater.add(nytResultat);
+
+
+
     }
 
 }

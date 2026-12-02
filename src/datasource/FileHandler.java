@@ -1,9 +1,6 @@
 package datasource;
 
-import Domain.ActivityType;
-import Domain.Medlem;
-import Domain.SvømmeKlub;
-import Domain.TræningsResultat;
+import Domain.*;
 
 
 import java.io.File;
@@ -12,7 +9,6 @@ import java.io.PrintStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
-import Domain.SvømmeDisciplin;
 import java.util.StringJoiner;
 
 public class FileHandler {
@@ -30,7 +26,6 @@ public class FileHandler {
         System.out.println("ToDo: gem til filen: " + fileName);
 
         ArrayList<Medlem> list = svømmere.getMedlemmer();
-
 
         for (Medlem m : list) {
 
@@ -52,6 +47,20 @@ public class FileHandler {
                 );
             }
 
+            StringJoiner stævneresultater = new StringJoiner("|");
+
+            for (StævneResultat resultat : m.getStævneresultater()) {
+
+                stævneresultater.add(
+                        resultat.getSvømmeDisciplin().name() + "," +
+                                resultat.getSvømmeTid() + "," +
+                                resultat.getDato() + "," +
+                                resultat.getDistance() + "," +
+                                resultat.getPlacering() + "," +
+                                resultat.getStævneNavn()
+                );
+            }
+
             output.println(
                     m.getName() + ";" +
                             m.getAddress() + ";" +
@@ -61,7 +70,8 @@ public class FileHandler {
                             m.getRegistrationDato() + ";" +
                             discipliner + ";" +
                             resultater + ";" +
-                            m.getBetaling().getDateOfPayment()
+                            m.getBetaling().getDateOfPayment() + ";" +
+                            stævneresultater
             );
         }
 
@@ -141,6 +151,32 @@ public class FileHandler {
                     Medlem medlem = result.findMedlemById(memberShipId);
 
                     medlem.getBetaling().loadPayment(betalingsDato);
+            }
+            if (opdeler.length > 9 && !opdeler[9].isBlank()) {
+
+                Medlem medlem = result.findMedlemById(memberShipId);
+
+                String[] stævneresultater = opdeler[9].split("\\|");
+
+                for (String resultatTekst : stævneresultater) {
+
+                    String[] dele = resultatTekst.split(",", -1);
+
+                    SvømmeDisciplin disciplin = SvømmeDisciplin.valueOf(dele[0].trim());
+
+                    double tid = Double.parseDouble(dele[1]);
+
+                    LocalDate dato = LocalDate.parse(dele[2]);
+
+                    int distance = Integer.parseInt(dele[3]);
+
+                    int placering = Integer.parseInt(dele[4]);
+
+                    String stævnenavn = dele[5];
+
+                    medlem.registrerStævneResultat(tid, disciplin,
+                            distance, placering, dato, stævnenavn);
+                }
             }
         }
 
