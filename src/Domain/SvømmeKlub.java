@@ -181,5 +181,16 @@ public class SvømmeKlub {
 
         return seniorer;
     }
+
+    private int findLavesteLedigeMedlemsnummer(){
+
+    int medlemsId = 1;
+
+    while(findMedlemById(medlemsId) != null){
+        medlemsId++;
+    }
+
+    return medlemsId;
+}
 }
 
