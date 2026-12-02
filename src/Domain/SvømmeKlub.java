@@ -42,18 +42,16 @@ public class SvømmeKlub {
 
 
     public Medlem addMedlem(String name, String address,
-                            LocalDate birthdate, ActivityType activityType,
-                            LocalDate registrationDato) {
+                        LocalDate birthdate, ActivityType activityType,
+                        LocalDate registrationDato) {
 
-        Medlem medlem = new Medlem(name, address, nextMemberId,
+        Medlem medlem = new Medlem(name, address, findLavesteLedigeMedlemsnummer(),
                 birthdate, activityType, registrationDato);
 
         medlemmer.add(medlem);
-        nextMemberId++;
 
         return medlem;
     }
-
 
     public boolean removeMedlem(String name) {
         for (Medlem medlem : medlemmer) {
