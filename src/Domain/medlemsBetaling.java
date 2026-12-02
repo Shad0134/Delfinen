@@ -37,6 +37,11 @@ public class medlemsBetaling {
         dateOfPayment = LocalDate.now();
     }
 
+    public void loadPayment(LocalDate betalingsDato){
+        isPaid = true;
+        dateOfPayment = betalingsDato;
+    }
+
 
 //Når årets kontingent ikke er registreret som betalt.
 // Et nyt medlem står som ikke-betalt, indtil kassereren registrerer betalingen.
