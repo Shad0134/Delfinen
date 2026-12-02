@@ -37,8 +37,9 @@ public class UserInterface {
             System.out.println("7 : Vis juniorhold");
             System.out.println("8 : Vis seniorhold");
             System.out.println("9 : Registrer træningstid");
+            System.out.println("10 : Registrer kontingentbetaling");
+            System.out.println("11 : vis restance");
             System.out.println(">");
-
 
             String input = scanner.nextLine();
             switch (input) {
@@ -69,6 +70,12 @@ public class UserInterface {
                     break;
                 case "9":
                     registrerTræningsTid();
+                    break;
+                case "10":
+                    registrerKontingentbetaling();
+                    break;
+                case "11":
+                    visRestance();
                     break;
 
             }
@@ -392,8 +399,32 @@ public class UserInterface {
 
     public void registrerKontingentbetaling(){
 
-        System.out.println("");
+        System.out.println("Skriv medlemsnummeret på den person du ønsker, at registrerer betalingen for");
+        int medlemsNummer = scanner.nextInt();
+        scanner.nextLine();
 
+        boolean registrerBetaling = controller.registerBetaling(medlemsNummer);
+
+        if(registrerBetaling){
+            System.out.println("Årets kontingent er registreret som betalt.");
+        }else{
+            System.out.println("Ukendt medlemsnummer");
+        }
+
+    }
+
+    public void visRestance(){
+        ArrayList<Medlem> manglerBetaling = controller.getRestance();
+        if(manglerBetaling.isEmpty()){
+            System.out.println("Ingen medlemer i restance.");
+        }else{
+            for(Medlem medlem : manglerBetaling){
+                System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
+                System.out.println("Navn: " + medlem.getName());
+                System.out.println("Skyldigt beløb: " + medlem.beregnKontingent() + "kr");
+                System.out.println("------------------------------");
+            }
+        }
     }
 
 // TODO: Indtast medlemsoplysninger
