@@ -111,5 +111,9 @@ public class Controller {
         medlem.registrerTræningsTid(disciplin, tid, dato);
     }
 
+    public ArrayList<Medlem> getRestance(){
+        return svømmeKlub.getRestance();
+    }
+
 
 }
