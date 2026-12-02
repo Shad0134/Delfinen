@@ -130,7 +130,10 @@ public class FileHandler {
 
                     medlem.registrerTræningsTid(disciplin, tid, dato);
                 }
-                if (opdeler.length > 8 && !opdeler[8].equals("null")
+
+                
+            }
+            if (opdeler.length > 8 && !opdeler[8].equals("null")
                     && !opdeler[8].isBlank()) {
 
                 LocalDate betalingsDato = LocalDate.parse(opdeler[8]);
@@ -138,9 +141,6 @@ public class FileHandler {
                     Medlem medlem = result.findMedlemById(memberShipId);
 
                     medlem.getBetaling().loadPayment(betalingsDato);
-            }
-
-                
             }
         }
 
