@@ -12,7 +12,7 @@ import java.util.Scanner;
 import java.util.StringJoiner;
 
 public class FileHandler {
-    private String fileName;
+    private final String fileName;
 
     public FileHandler(String fileName){
         this.fileName = fileName;

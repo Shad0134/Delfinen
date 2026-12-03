@@ -56,7 +56,7 @@ public class UserInterface {
                     FindMedlem();
                     break;
                 case "4":
-                    ListOverMedlemer();
+                    ListOverMedlemmer();er();
                     break;
                 case "5":
                     exit = true;
@@ -89,6 +89,10 @@ public class UserInterface {
 
             }
         }
+    }
+
+    private void er() {
+
     }
 
 
@@ -246,7 +250,7 @@ public class UserInterface {
             for (Medlem medlem : list) {
                 System.out.println("navn: "+medlem.getName()+" | adresse: "+medlem.getAddress()+" | medlem nummer: "+medlem.getMembershipNumber());
             }
-            System.out.println("skriv medlem ide på medlemet");
+            System.out.println("skriv medlem id på medlemet");
             int medlemNummer;
             medlemNummer = scanner.nextInt();
             for (Medlem medlem : list) {
@@ -280,7 +284,7 @@ public class UserInterface {
         System.out.println("medlem er ikke fundet");
     }
 
-    public void ListOverMedlemer() {
+    public void ListOverMedlemmer() {
         System.out.println(" her er der liste over alle mdlemer ");
         System.out.println("------------------------------");
         for (Medlem medlem : controller.getMedlemmer()) {

@@ -42,7 +42,7 @@ public class Controller {
     public ArrayList<Medlem> passivMedlem(){
        return svømmeKlub.getPassives();
     }
-    public ArrayList<Medlem> Senior(){
+    public ArrayList<Medlem> senior(){
         return svømmeKlub.getSeniorSvømmeres();
     }
     public ArrayList<Medlem> ungdom(){
@@ -55,8 +55,8 @@ public class Controller {
         return svømmeKlub.getAktive();
     }
 
-    public Medlem findMedlem(int memberIde){
-        return svømmeKlub.findMedlemById(memberIde);
+    public Medlem findMedlem(int memberId){
+        return svømmeKlub.findMedlemById(memberId);
     }
     public boolean saveMedlem() throws FileNotFoundException {
         return fileHandler.saveSwimmerToFile(svømmeKlub);

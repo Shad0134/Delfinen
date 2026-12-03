@@ -1,17 +1,14 @@
 package Domain;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 public class medlemsBetaling {
 
-    private Medlem medlem;
     private LocalDate dateOfPayment;
     private boolean isPaid;
     private LocalDate paymentDeadline;
 
     public medlemsBetaling(Medlem medlem) {
-        this.medlem = medlem;
         this.isPaid = false;
         this.paymentDeadline = beregnBetalingsFrist(medlem.getRegistrationDato());
     }
