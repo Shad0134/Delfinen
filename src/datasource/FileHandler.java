@@ -27,6 +27,8 @@ public class FileHandler {
 
         ArrayList<Medlem> list = svømmere.getMedlemmer();
 
+        output.println("NEXT_ID;" + svømmere.getNextMemberId());
+
         for (Medlem m : list) {
 
             StringJoiner discipliner = new StringJoiner(",");
@@ -94,6 +96,12 @@ public class FileHandler {
             }
 
             String[] opdeler = line.split(";", -1);
+
+            if(opdeler[0].equalsIgnoreCase("NEXT_ID")){
+                int nextMemberId = Integer.parseInt(opdeler[1]);
+                result.setNextMemberId(nextMemberId);
+                continue;
+            }
 
             String Name = opdeler[0];
             String Address = opdeler[1];

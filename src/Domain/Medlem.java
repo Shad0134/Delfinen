@@ -17,6 +17,10 @@ public class Medlem {
     private ArrayList<TræningsResultat> bedsteTræningsresultater = new ArrayList<>();
     private ArrayList<StævneResultat> stævneResultater = new ArrayList<>();
     private medlemsBetaling betaling;
+    private boolean junior;
+    private boolean senior;
+    private boolean restance;
+    private boolean active;
 
 
     public Medlem(String name, String adresse, int membershipNumber, LocalDate birthdate,
@@ -37,23 +41,54 @@ public class Medlem {
     public int age() {
         int age;
         age = Period.between(birthdate,LocalDate.now()).getYears();
+
         return age;
     }
 
+    public boolean isSenior(){
+
+        int age = age();
+
+        if(age >= 18){
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isJunior(){
+
+        int age = age();
+
+        if(age < 18){
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isInArrears(){
+        return !isPaid();
+    }
+
+    public boolean isActive(){
+
+        if(getActivityType() == ActivityType.MOTIONIST ||
+                getActivityType() == ActivityType.KONKURRENCESVØMMER){
+            return true;
+        }
+        return false;
+    }
+
+
     public int beregnKontingent() {
-        int alder = age();
+        int age = age();
         if (activityType == ActivityType.PASSIVE) {
             return PaymentTerms.PASSIVT.getPrice();
         }
 
-        if (activityType == ActivityType.MOTIONIST ||
-                activityType == ActivityType.KONKURRENCESVØMMER ||
-                activityType == ActivityType.AKTIV ||
-                activityType == ActivityType.JUNIOR ||
-                activityType == ActivityType.SENIOR) {
-            if (alder < 18) {
+        if (isActive()) {
+            if (isJunior()) {
                 return PaymentTerms.UNGDOMSSVØMMERE.getPrice();
-            } else if (alder < 60) {
+            } else if (isSenior() && age < 60) {
                 return PaymentTerms.SENIORSVØMMERE.getPrice();
             } else {
                 return PaymentTerms.OVER60ÅR.getPrice();
@@ -81,6 +116,7 @@ public class Medlem {
     public ArrayList<TræningsResultat> getBedsteTræningsresultater() {
         return new ArrayList<>(bedsteTræningsresultater);
     }
+
 
     public LocalDate getBirthdate() {
         return birthdate;
