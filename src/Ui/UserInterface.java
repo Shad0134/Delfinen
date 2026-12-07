@@ -6,6 +6,7 @@ import Domain.ActivityType;
 import Domain.Medlem;
 import Domain.SvømmeDisciplin;
 import Domain.TræningsResultat;
+import Domain.StævneResultat;
 
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
@@ -42,6 +43,7 @@ public class UserInterface {
             System.out.println("11 : vis restance");
             System.out.println("12 : Registrer stævneresultat");
             System.out.println("13 : Vis top 5 svømmere");
+            System.out.println("14 : Vis alle stævneresultater");
             System.out.println(">");
 
             String input = scanner.nextLine();
@@ -85,6 +87,9 @@ public class UserInterface {
                     break;
                 case "13":
                     visTop5();
+                    break;
+                case "14":
+                    visAlleStævneresultater();
                     break;
 
             }
@@ -646,6 +651,35 @@ public class UserInterface {
             placering++;
         }
     }
+
+    public void visAlleStævneresultater() {
+
+        System.out.println("ALLE STÆVNERESULTATER");
+
+        boolean fundet = false;
+
+        for (Medlem medlem : controller.getMedlemmer()) {
+
+            for (StævneResultat resultat : medlem.getStævneresultater()) {
+
+                System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
+                System.out.println("Navn: " + medlem.getName());
+                System.out.println("Stævne: " + resultat.getStævneNavn());
+                System.out.println("Dato: " + resultat.getDato());
+                System.out.println("Disciplin: " + resultat.getSvømmeDisciplin());
+                System.out.println("Distance: " + resultat.getDistance() + " meter");
+                System.out.println("Tid: " + resultat.getSvømmeTid() + " sek.");
+                System.out.println("Placering: " + resultat.getPlacering());
+
+                fundet = true;
+            }
+        }
+
+        if (!fundet) {
+            System.out.println("Ingen stævneresultater registreret.");
+        }
+    }
+
 
 
 }
