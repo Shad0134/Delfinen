@@ -313,4 +313,29 @@ public class MedlemTest {
         assertTrue(medlem.getStævneresultater().isEmpty());
     }
 
+    @Test
+    void testMotionistBliverKonkurrencesvømmer() {
+
+        Medlem medlem = new Medlem(
+                "Peter", "Køge", 1,
+                LocalDate.of(2005, 5, 15),
+                ActivityType.MOTIONIST,
+                LocalDate.now()
+        );
+
+        boolean tilføjet = medlem.tilmeldKonkurrenceDisciplin(
+                SvømmeDisciplin.CRAWL);
+
+        assertTrue(tilføjet);
+
+        assertEquals(
+                ActivityType.KONKURRENCESVØMMER,
+                medlem.getActivityType()
+        );
+
+        assertTrue(
+                medlem.getDiscipliner().contains(SvømmeDisciplin.CRAWL)
+        );
+    }
+
 }

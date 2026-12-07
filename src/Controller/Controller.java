@@ -150,4 +150,18 @@ public class Controller {
     }
 
 
+    public boolean tilmeldKonkurrenceDisciplin(
+            int medlemsnummer,
+            SvømmeDisciplin disciplin) {
+
+        Medlem medlem = findMedlem(medlemsnummer);
+
+        if (medlem == null) {
+            throw new IllegalArgumentException(
+                    "Medlemmet findes ikke.");
+        }
+
+        return medlem.tilmeldKonkurrenceDisciplin(disciplin);
+    }
+
 }

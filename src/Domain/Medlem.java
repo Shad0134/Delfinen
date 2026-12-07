@@ -247,5 +247,36 @@ public class Medlem {
     }
 
 
+    public boolean tilmeldKonkurrenceDisciplin(
+            SvømmeDisciplin disciplin) {
+
+        if (disciplin == null) {
+            throw new IllegalArgumentException(
+                    "Du skal vælge en gyldig disciplin.");
+        }
+
+        if (activityType != ActivityType.KONKURRENCESVØMMER
+                && activityType != ActivityType.MOTIONIST
+                && activityType != ActivityType.AKTIV
+                && activityType != ActivityType.JUNIOR
+                && activityType != ActivityType.SENIOR) {
+
+            throw new IllegalArgumentException(
+                    "Denne medlemstype kan ikke tilmeldes konkurrencesvømning.");
+        }
+
+        if (discipliner.contains(disciplin)) {
+            return false;
+        }
+
+        if (activityType != ActivityType.KONKURRENCESVØMMER) {
+            activityType = ActivityType.KONKURRENCESVØMMER;
+        }
+
+        addDisciplin(disciplin);
+
+        return true;
+    }
+
 }
 

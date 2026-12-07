@@ -36,6 +36,7 @@ public class UserInterfaceTest {
         System.setOut(originalOutput);
     }
 
+    // Hjælpemetode til at simulere brugerens input
     private UserInterface opretUI(String input) {
 
         System.setIn(new ByteArrayInputStream(
@@ -44,6 +45,17 @@ public class UserInterfaceTest {
         return new UserInterface();
     }
 
+    // Hjælpemetode til at teste hovedmenuen
+    private String kørMenu(String input) {
+
+        UserInterface ui = opretUI(input);
+
+        ui.menu();
+
+        return output.toString(StandardCharsets.UTF_8);
+    }
+
+    // TEST 1: Fornavn med ét bogstav godkendes
     @Test
     void testFornavnMedEtBogstavGodkendes() {
 
@@ -61,12 +73,17 @@ public class UserInterfaceTest {
         ui.addMedlem();
         ui.FindMedlem();
 
-        String resultat = output.toString(StandardCharsets.UTF_8);
+        String resultat =
+                output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(resultat.contains("Medlemmet er oprettet!"));
-        assertTrue(resultat.contains("medlem navn: H Boss"));
+        assertTrue(resultat.contains(
+                "Medlemmet er oprettet!"));
+
+        assertTrue(resultat.contains(
+                "medlem navn: H Boss"));
     }
 
+    // TEST 2: Efternavn med ét bogstav afvises
     @Test
     void testEfternavnMedEtBogstavAfvises() {
 
@@ -85,14 +102,17 @@ public class UserInterfaceTest {
         ui.addMedlem();
         ui.FindMedlem();
 
-        String resultat = output.toString(StandardCharsets.UTF_8);
+        String resultat =
+                output.toString(StandardCharsets.UTF_8);
 
         assertTrue(resultat.contains(
                 "Efternavn eller kælenavn skal indeholde mindst 2 bogstaver"));
 
-        assertTrue(resultat.contains("medlem navn: Peter Hansen"));
+        assertTrue(resultat.contains(
+                "medlem navn: Peter Hansen"));
     }
 
+    // TEST 3: Tal som fornavn afvises
     @Test
     void testTalSomFornavnAfvises() {
 
@@ -111,14 +131,17 @@ public class UserInterfaceTest {
         ui.addMedlem();
         ui.FindMedlem();
 
-        String resultat = output.toString(StandardCharsets.UTF_8);
+        String resultat =
+                output.toString(StandardCharsets.UTF_8);
 
         assertTrue(resultat.contains(
                 "Fornavnet skal indeholde bogstaver"));
 
-        assertTrue(resultat.contains("medlem navn: Sara Jensen"));
+        assertTrue(resultat.contains(
+                "medlem navn: Sara Jensen"));
     }
 
+    // TEST 4: Slet medlem efter medlemsnummer
     @Test
     void testSletMedlemEfterMedlemsnummer() {
 
@@ -139,9 +162,97 @@ public class UserInterfaceTest {
         ui.removeMedlem();
         ui.FindMedlem();
 
-        String resultat = output.toString(StandardCharsets.UTF_8);
+        String resultat =
+                output.toString(StandardCharsets.UTF_8);
 
-        assertTrue(resultat.contains("Medlemmet er slettet!"));
-        assertTrue(resultat.contains("medlem er ikke fundet"));
+        assertTrue(resultat.contains(
+                "Medlemmet er slettet!"));
+
+        assertTrue(resultat.contains(
+                "medlem er ikke fundet"));
+    }
+
+    // TEST 5: Annuller ved fornavn
+    @Test
+    void testAnnullerVedFornavn() {
+
+        String resultat = kørMenu(
+                "1\nannuller\n5\n"
+        );
+
+        assertTrue(resultat.contains(
+                "Handlingen blev annulleret."));
+
+        assertFalse(resultat.contains(
+                "Medlemmet er oprettet!"));
+    }
+
+    // TEST 6: Fornavn med bogstaver og tal afvises
+    @Test
+    void testFornavnMedTalBliverAfvist() {
+
+        String resultat = kørMenu(
+                "1\nPeter123\nPeter\nJensen\n" +
+                        "Hovedgade 12\n01-01-2004\n" +
+                        "3\n01-12-2026\n5\n"
+        );
+
+        assertTrue(resultat.contains(
+                "Fornavnet skal indeholde bogstaver."));
+
+        assertTrue(resultat.contains(
+                "Medlemmet er oprettet!"));
+    }
+
+    // TEST 7: Efternavn skal have mindst to bogstaver
+    @Test
+    void testEfternavnSkalHaveToBogstaver() {
+
+        String resultat = kørMenu(
+                "1\nA\nB\nBo\n" +
+                        "Hovedgade 12\n01-01-2004\n" +
+                        "3\n01-12-2026\n4\n5\n"
+        );
+
+        assertTrue(resultat.contains(
+                "mindst 2 bogstaver"));
+
+        assertTrue(resultat.contains(
+                "Navn: A Bo"));
+    }
+
+    // TEST 8: Tom adresse afvises
+    @Test
+    void testTomAdresseBliverAfvist() {
+
+        String resultat = kørMenu(
+                "1\nPeter\nJensen\n\n" +
+                        "Hovedgade 12\n01-01-2004\n" +
+                        "3\n01-12-2026\n5\n"
+        );
+
+        assertTrue(resultat.contains(
+                "Adressen må ikke være tom."));
+
+        assertTrue(resultat.contains(
+                "Medlemmet er oprettet!"));
+    }
+
+    // TEST 9: Annuller ved valg af svømmedisciplin
+    @Test
+    void testAnnullerVedValgAfDisciplin() {
+
+        String resultat = kørMenu(
+                "1\nPeter\nJensen\n" +
+                        "Hovedgade 12\n01-01-2004\n" +
+                        "4\n01-12-2026\n" +
+                        "annuller\n5\n"
+        );
+
+        assertTrue(resultat.contains(
+                "Handlingen blev annulleret."));
+
+        assertFalse(resultat.contains(
+                "Medlemmet er oprettet!"));
     }
 }
