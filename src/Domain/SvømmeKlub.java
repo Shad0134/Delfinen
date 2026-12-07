@@ -20,7 +20,9 @@ public class SvømmeKlub {
     }
 
     public void setNextMemberId(int nextMemberId) {
-        this.nextMemberId = nextMemberId;
+
+        this.nextMemberId = Math.max(this.nextMemberId, nextMemberId);
+
     }
 
     public void loadMedlem(String name, String address, int memberShipId, LocalDate birthdate, ActivityType activityType, LocalDate registrationDato) {
@@ -46,10 +48,11 @@ public class SvømmeKlub {
                         LocalDate birthdate, ActivityType activityType,
                         LocalDate registrationDato) {
 
-        Medlem medlem = new Medlem(name, address, findLavesteLedigeMedlemsnummer(),
+        Medlem medlem = new Medlem(name, address, nextMemberId,
                 birthdate, activityType, registrationDato);
 
         medlemmer.add(medlem);
+        nextMemberId++;
 
         return medlem;
     }
@@ -154,8 +157,6 @@ public class SvømmeKlub {
         return totalindkomst;
     }
 
-    // TODO: Sørg for unikke medlemsnumre
-
     public ArrayList<Medlem> getJuniorKonkurrencesvømmere() {
 
         ArrayList<Medlem> juniorer = new ArrayList<>();
@@ -186,17 +187,6 @@ public class SvømmeKlub {
         }
 
         return seniorer;
-    }
-
-    private int findLavesteLedigeMedlemsnummer(){
-
-    int medlemsId = 1;
-
-    while(findMedlemById(medlemsId) != null){
-        medlemsId++;
-    }
-
-    return medlemsId;
     }
 
     public void registrerStævneResultat(int medlemsId, double svømmeTid,
