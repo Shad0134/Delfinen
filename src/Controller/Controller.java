@@ -36,9 +36,11 @@ public class Controller {
                 name, address, birthdate, activityType, registrationDato);
     }
 
-    public void removeMedlem(String name){
-        svømmeKlub.removeMedlem(name);
+
+    public boolean removeMedlem(int medlemsnummer) {
+        return svømmeKlub.removeMedlem(medlemsnummer);
     }
+
     public ArrayList<Medlem> passivMedlem(){
        return svømmeKlub.getPassives();
     }

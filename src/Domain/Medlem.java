@@ -102,19 +102,65 @@ public class Medlem {
         return new ArrayList<>(stævneResultater);
     }
 
-    public void registrerStævneResultat(double svømmeTid, SvømmeDisciplin svømmeDisciplin,
-                                        int distance, int placering, LocalDate date, String stævnenavn){
 
-        if(getActivityType() == ActivityType.KONKURRENCESVØMMER){
+    public void registrerStævneResultat(
+            double svømmeTid,
+            SvømmeDisciplin svømmeDisciplin,
+            int distance,
+            int placering,
+            LocalDate date,
+            String stævnenavn) {
 
-            StævneResultat stævneResultat = new StævneResultat(this, svømmeTid, svømmeDisciplin,
-                    distance, placering, date, stævnenavn);
-            stævneResultater.add(stævneResultat);
-
-        }else{
-            throw new IllegalArgumentException("Medlemmet er ikke konkurrencesvømmer");
+        if (activityType != ActivityType.KONKURRENCESVØMMER) {
+            throw new IllegalArgumentException(
+                    "Medlemmet er ikke konkurrencesvømmer");
         }
+
+        if (svømmeDisciplin == null ||
+                !discipliner.contains(svømmeDisciplin)) {
+            throw new IllegalArgumentException(
+                    "Svømmeren er ikke tilmeldt disciplinen");
+        }
+
+        if (!Double.isFinite(svømmeTid) || svømmeTid <= 0) {
+            throw new IllegalArgumentException(
+                    "Svømmetiden skal være større end 0");
+        }
+
+        if (distance <= 0) {
+            throw new IllegalArgumentException(
+                    "Distancen skal være større end 0");
+        }
+
+        if (placering <= 0) {
+            throw new IllegalArgumentException(
+                    "Placeringen skal være større end 0");
+        }
+
+        if (date == null) {
+            throw new IllegalArgumentException("Ugyldig dato");
+        }
+
+        if (stævnenavn == null || stævnenavn.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Stævnenavnet må ikke være tomt");
+        }
+
+        if (stævnenavn.contains(",") ||
+                stævnenavn.contains(";") ||
+                stævnenavn.contains("|") ||
+                stævnenavn.contains("\n")) {
+            throw new IllegalArgumentException(
+                    "Stævnenavnet indeholder ugyldige tegn");
+        }
+
+        StævneResultat resultat = new StævneResultat(
+                this, svømmeTid, svømmeDisciplin,
+                distance, placering, date, stævnenavn);
+
+        stævneResultater.add(resultat);
     }
+
 
     public void addDisciplin(SvømmeDisciplin disciplin) {
 

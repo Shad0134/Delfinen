@@ -54,15 +54,22 @@ public class SvømmeKlub {
         return medlem;
     }
 
-    public boolean removeMedlem(String name) {
-        for (Medlem medlem : medlemmer) {
-            if (medlem.getName().equalsIgnoreCase(name)) {
-                medlemmer.remove(medlem);
+
+    public boolean removeMedlem(int medlemsnummer) {
+
+        for (int i = 0; i < medlemmer.size(); i++) {
+
+            Medlem medlem = medlemmer.get(i);
+
+            if (medlem.getMembershipNumber() == medlemsnummer) {
+                medlemmer.remove(i);
                 return true;
             }
         }
+
         return false;
     }
+
 
 
     public ArrayList<Medlem> getMedlems() {

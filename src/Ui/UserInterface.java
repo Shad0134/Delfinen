@@ -59,7 +59,7 @@ public class UserInterface {
                     FindMedlem();
                     break;
                 case "4":
-                    ListOverMedlemmer();er();
+                    ListOverMedlemmer();
                     break;
                 case "5":
                     exit = true;
@@ -100,30 +100,52 @@ public class UserInterface {
         }
     }
 
-    private void er() {
-
-    }
-
 
     public void addMedlem() {
         System.out.println("her kan du operete en ny medlem");
-        String name;
+
+        String fornavn;
+
         while (true) {
-
             try {
+                System.out.println("Indtast fornavn:");
+                fornavn = scanner.nextLine().trim();
 
-                System.out.println("hvad er fuld navn : ");
-                name = scanner.nextLine();
-                if (name.isEmpty() || name.matches("[-+]?\\d+")) {
-                    throw new IllegalArgumentException("indput skal ikke være tom eller et tal");
+                if (!fornavn.matches("\\p{L}+")) {
+                    throw new IllegalArgumentException(
+                            "Fornavnet skal indeholde bogstaver.");
                 }
+
                 break;
 
-            } catch (IllegalArgumentException exception) {
-                System.out.println(exception.getMessage());
-
+            } catch (IllegalArgumentException e) {
+                System.out.println("Fejl: " + e.getMessage());
+                System.out.println("Prøv igen.");
             }
         }
+
+        String efternavn;
+
+        while (true) {
+            try {
+                System.out.println("Indtast efternavn eller kælenavn:");
+                efternavn = scanner.nextLine().trim();
+
+                if (!efternavn.matches("\\p{L}{2,}")) {
+                    throw new IllegalArgumentException(
+                            "Efternavn eller kælenavn skal indeholde mindst 2 bogstaver.");
+                }
+
+                break;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Fejl: " + e.getMessage());
+                System.out.println("Prøv igen.");
+            }
+        }
+
+        String name = fornavn + " " + efternavn;
+
         String address;
 
         while (true)
@@ -235,42 +257,45 @@ public class UserInterface {
 
     }
 
+
     public void removeMedlem() {
-        System.out.println("skriv medlem navn for at slette medlem i listen");
-        ArrayList<Medlem> list = new ArrayList<>();
-        String searchingNavn;
 
-        searchingNavn = scanner.nextLine();
+        try {
+            System.out.println("Indtast medlemsnummeret på det medlem, du vil slette:");
 
-        for (Medlem medlem : controller.getMedlemmer()) {
-            if (medlem.getName().equalsIgnoreCase(searchingNavn)) {
-                list.add(medlem);
+            int medlemsnummer =
+                    Integer.parseInt(scanner.nextLine());
+
+            Medlem medlem = controller.findMedlem(medlemsnummer);
+
+            if (medlem == null) {
+                System.out.println("Medlemmet findes ikke.");
+                return;
             }
+
+            System.out.println("Medlem fundet: " + medlem.getName());
+
+            System.out.println("Er du sikker på, at du vil slette medlemmet? (ja/nej)");
+            String svar = scanner.nextLine();
+
+            if (!svar.equalsIgnoreCase("ja")) {
+                System.out.println("Sletning annulleret.");
+                return;
+            }
+
+            boolean slettet = controller.removeMedlem(medlemsnummer);
+
+            if (slettet) {
+                System.out.println("Medlemmet er slettet!");
+            } else {
+                System.out.println("Medlemmet kunne ikke slettes.");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Fejl: Du skal indtaste et gyldigt medlemsnummer.");
         }
-        if (list.isEmpty()) {
-            System.out.println("medlem findes ikke");
-        } else if (list.size() > 1) {
-            for (Medlem medlem : list) {
-                System.out.println("navn: "+medlem.getName()+" | adresse: "+medlem.getAddress()+" | medlem nummer: "+medlem.getMembershipNumber());
-            }
-            System.out.println("skriv medlem id på medlemet");
-            int medlemNummer;
-            medlemNummer = scanner.nextInt();
-            for (Medlem medlem : list) {
-                if (medlem.getMembershipNumber() == medlemNummer) {
-
-                    controller.removeMedlem(medlem.getName());
-                    System.out.println(medlem.getName() + " Er slettet i listen");
-                }
-            }
-        } else if(list.size()==1) {
-            controller.removeMedlem(list.get(0).getName());
-            System.out.println(list.get(0).getName()+ " er slettet i listen");
-
-        }
-
-
     }
+
 
 
     public void FindMedlem() {
@@ -392,12 +417,12 @@ public class UserInterface {
     }
 
 
+    public void totalIndkomst() {
 
-    public void totalIndkomst(){
-
-        System.out.println("Svømmeklubens indtjeninger: " + controller.getTotalIndkomst() + " dkk") ;
+        System.out.println("Svømmeklubens indtjeninger: " + controller.getTotalIndkomst() + " dkk");
 
     }
+
     public void startProgram() throws FileNotFoundException {
         System.out.println("venligst vælg fra menuen");
 
@@ -407,34 +432,43 @@ public class UserInterface {
     }
 
     public void visKontingenter() {
-        for(Medlem medlem : controller.getMedlemmer()){
+        for (Medlem medlem : controller.getMedlemmer()) {
             System.out.println(medlem.getName() + "\n" + medlem.beregnKontingent());
 
         }
     }
 
-    public void registrerKontingentbetaling(){
 
-        System.out.println("Skriv medlemsnummeret på den person du ønsker, at registrerer betalingen for");
-        int medlemsNummer = scanner.nextInt();
-        scanner.nextLine();
+    public void registrerKontingentbetaling() {
 
-        boolean registrerBetaling = controller.registerBetaling(medlemsNummer);
+        try {
+            System.out.println("Indtast medlemsnummer:");
 
-        if(registrerBetaling){
-            System.out.println("Årets kontingent er registreret som betalt.");
-        }else{
-            System.out.println("Ukendt medlemsnummer");
+            int medlemsNummer =
+                    Integer.parseInt(scanner.nextLine());
+
+            boolean registrerBetaling =
+                    controller.registerBetaling(medlemsNummer);
+
+            if (registrerBetaling) {
+                System.out.println(
+                        "Årets kontingent er registreret som betalt.");
+            } else {
+                System.out.println("Ukendt medlemsnummer.");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println(
+                    "Fejl: Du skal indtaste et gyldigt medlemsnummer.");
         }
-
     }
 
-    public void visRestance(){
+    public void visRestance() {
         ArrayList<Medlem> manglerBetaling = controller.getRestance();
-        if(manglerBetaling.isEmpty()){
+        if (manglerBetaling.isEmpty()) {
             System.out.println("Ingen medlemer i restance.");
-        }else{
-            for(Medlem medlem : manglerBetaling){
+        } else {
+            for (Medlem medlem : manglerBetaling) {
                 System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
                 System.out.println("Navn: " + medlem.getName());
                 System.out.println("Skyldigt beløb: " + medlem.beregnKontingent() + "kr");
@@ -509,68 +543,90 @@ public class UserInterface {
 
     }
 
+
     public void registrerStævneResultat() {
 
-        System.out.println("Indtast medlemsnummer:");
-        int medlemsnummer = scanner.nextInt();
-        scanner.nextLine();
+        try {
+            System.out.println("Indtast medlemsnummer:");
+            int medlemsnummer = Integer.parseInt(scanner.nextLine());
 
-        System.out.println("Vælg disciplin:");
-        System.out.println("1: Butterfly");
-        System.out.println("2: Crawl");
-        System.out.println("3: Rygcrawl");
-        System.out.println("4: Brystsvømning");
+            Medlem medlem = controller.findMedlem(medlemsnummer);
 
-        int valg = Integer.parseInt(scanner.nextLine());
-
-        SvømmeDisciplin disciplin;
-
-        switch (valg) {
-            case 1:
-                disciplin = SvømmeDisciplin.BUTTERFLY;
-                break;
-            case 2:
-                disciplin = SvømmeDisciplin.CRAWL;
-                break;
-            case 3:
-                disciplin = SvømmeDisciplin.RYGCRAWL;
-                break;
-            case 4:
-                disciplin = SvømmeDisciplin.BRYSTSVØMNING;
-                break;
-            default:
-                System.out.println("Ugyldig disciplin.");
+            if (medlem == null) {
+                System.out.println("Medlemmet findes ikke.");
                 return;
+            }
+
+            if (medlem.getActivityType() != ActivityType.KONKURRENCESVØMMER) {
+                System.out.println("Kun konkurrencesvømmere kan registrere stævneresultater.");
+                return;
+            }
+
+            System.out.println("Vælg disciplin:");
+            System.out.println("1: Butterfly");
+            System.out.println("2: Crawl");
+            System.out.println("3: Rygcrawl");
+            System.out.println("4: Brystsvømning");
+
+            String valg = scanner.nextLine();
+            SvømmeDisciplin disciplin;
+
+            switch (valg) {
+                case "1":
+                    disciplin = SvømmeDisciplin.BUTTERFLY;
+                    break;
+                case "2":
+                    disciplin = SvømmeDisciplin.CRAWL;
+                    break;
+                case "3":
+                    disciplin = SvømmeDisciplin.RYGCRAWL;
+                    break;
+                case "4":
+                    disciplin = SvømmeDisciplin.BRYSTSVØMNING;
+                    break;
+                default:
+                    System.out.println("Ugyldig disciplin.");
+                    return;
+            }
+
+            System.out.println("Indtast svømmetid i sekunder:");
+            double tid = Double.parseDouble(
+                    scanner.nextLine().replace(",", "."));
+
+            System.out.println("Indtast distance i meter:");
+            int distance = Integer.parseInt(scanner.nextLine());
+
+            System.out.println("Indtast placering:");
+            int placering = Integer.parseInt(scanner.nextLine());
+
+            System.out.println("Indtast dato (dd-MM-yyyy):");
+            DateTimeFormatter formatter =
+                    DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+            LocalDate dato = LocalDate.parse(
+                    scanner.nextLine(), formatter);
+
+            System.out.println("Indtast stævnenavn:");
+            String stævnenavn = scanner.nextLine();
+
+            controller.registrerStævneResultat(
+                    medlemsnummer,
+                    tid,
+                    disciplin,
+                    distance,
+                    placering,
+                    dato,
+                    stævnenavn
+            );
+
+            System.out.println("Stævneresultatet er registreret!");
+
+        } catch (DateTimeParseException e) {
+            System.out.println("Fejl: Datoen skal være dd-MM-yyyy.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fejl: " + e.getMessage());
         }
-
-        System.out.println("Indtast Svømmetid: ");
-        double svømmetid = scanner.nextDouble();
-        scanner.nextLine();
-
-        System.out.println("Indtast Distance: ");
-        int distance = scanner.nextInt();
-        scanner.nextLine();
-
-        System.out.println("Indtast placering: ");
-        int placering = scanner.nextInt();
-        scanner.nextLine();
-
-        System.out.println("Indtast dato (dd-MM-yyyy):");
-
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("dd-MM-yyyy");
-
-        LocalDate dato = LocalDate.parse(
-                scanner.nextLine(), formatter);
-
-        System.out.println("Indtast Stævnenavn: ");
-        String stævnenavn = scanner.nextLine();
-
-        controller.registrerStævneResultat(medlemsnummer, svømmetid,
-                disciplin, distance, placering, dato, stævnenavn);
-
-        System.out.println("Stævneresultatet er registreret!");
-
     }
 
     public void visTop5() {
@@ -742,6 +798,4 @@ public class UserInterface {
             System.out.println("Fejl: " + e.getMessage());
         }
     }
-
-
 }
