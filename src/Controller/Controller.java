@@ -131,4 +131,21 @@ public class Controller {
         return svømmeKlub.getTop5(disciplin, junior);
     }
 
+    public boolean redigerMedlem(int medlemsnummer,
+                                 String navn,
+                                 String adresse,
+                                 LocalDate fødselsdato) {
+
+        Medlem medlem = svømmeKlub.findMedlemById(medlemsnummer);
+
+        if (medlem == null) {
+            return false;
+        }
+
+        medlem.redigerOplysninger(navn, adresse, fødselsdato);
+
+        return true;
+    }
+
+
 }

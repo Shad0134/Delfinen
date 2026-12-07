@@ -33,7 +33,7 @@ public class SvømmeKlub {
         ArrayList<Medlem> restance = new ArrayList<>();
 
         for (Medlem medlem : getMedlemmer()) {
-            if (!medlem.isPaid()) {
+            if (medlem.getBetaling().isNotPaid()) {
                 restance.add(medlem);
             }
         }

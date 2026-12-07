@@ -44,6 +44,7 @@ public class UserInterface {
             System.out.println("12 : Registrer stævneresultat");
             System.out.println("13 : Vis top 5 svømmere");
             System.out.println("14 : Vis alle stævneresultater");
+            System.out.println("15 : Rediger medlem");
             System.out.println(">");
 
             String input = scanner.nextLine();
@@ -90,6 +91,9 @@ public class UserInterface {
                     break;
                 case "14":
                     visAlleStævneresultater();
+                    break;
+                case "15":
+                    redigerMedlem();
                     break;
 
             }
@@ -155,7 +159,6 @@ public class UserInterface {
 
             System.out.println("typen af aktivity");
             System.out.println("1:PASSIVE");
-            System.out.println("2:RESTANCE");
             System.out.println("3:MOTIONIST");
             System.out.println("4:KONKURRENCESVØMMER");
             System.out.println("5:SENIOR");
@@ -165,11 +168,6 @@ public class UserInterface {
                 case "passive", "PASSIVE", "1", "Passive" -> {
                     activityType = ActivityType.PASSIVE;
                     System.out.println("PASSIVE");
-                }
-
-                case "RESTANCE", "restance", "Restance", "2" -> {
-                    activityType = ActivityType.RESTANCE;
-                    System.out.println("RESTANCE");
                 }
 
                 case "MOTIONIST", "motionist", "Motionist", "3" -> {
@@ -296,7 +294,7 @@ public class UserInterface {
             System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
             System.out.println("Navn: " + medlem.getName());
             System.out.println("Aktivitetstype : " + medlem.getActivityType());
-            System.out.println("Kontingent: " + medlem.beregnKontingent() + "kr.");
+            System.out.println("Tjekker medlem: " + medlem.getName());
             System.out.println("------------------------------");
         }
 
@@ -397,7 +395,7 @@ public class UserInterface {
 
     public void totalIndkomst(){
 
-        System.out.println("Svømmeklubens indtjeninger: " + controller.getTotalIndkomst());
+        System.out.println("Svømmeklubens indtjeninger: " + controller.getTotalIndkomst() + " dkk") ;
 
     }
     public void startProgram() throws FileNotFoundException {
@@ -682,6 +680,68 @@ public class UserInterface {
         }
     }
 
+    public void redigerMedlem() {
+
+        try {
+            System.out.println("Indtast medlemsnummer:");
+            int medlemsnummer = Integer.parseInt(scanner.nextLine());
+
+            Medlem medlem = controller.findMedlem(medlemsnummer);
+
+            if (medlem == null) {
+                System.out.println("Medlemmet findes ikke.");
+                return;
+            }
+
+            System.out.println("Redigerer: " + medlem.getName());
+            System.out.println("Tryk Enter for at beholde den gamle værdi.");
+
+            System.out.println("Nuværende navn: " + medlem.getName());
+            System.out.println("Nyt navn:");
+            String navn = scanner.nextLine();
+
+            if (navn.isBlank()) {
+                navn = medlem.getName();
+            }
+
+            System.out.println("Nuværende adresse: " + medlem.getAddress());
+            System.out.println("Ny adresse:");
+            String adresse = scanner.nextLine();
+
+            if (adresse.isBlank()) {
+                adresse = medlem.getAddress();
+            }
+
+            System.out.println("Nuværende fødselsdato: " + medlem.getBirthdate());
+            System.out.println("Ny fødselsdato (dd-MM-yyyy):");
+
+            String datoInput = scanner.nextLine();
+
+            LocalDate fødselsdato = medlem.getBirthdate();
+
+            if (!datoInput.isBlank()) {
+                DateTimeFormatter formatter =
+                        DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+                fødselsdato = LocalDate.parse(datoInput, formatter);
+            }
+
+            boolean redigeret = controller.redigerMedlem(
+                    medlemsnummer, navn, adresse, fødselsdato);
+
+            if (redigeret) {
+                System.out.println("Medlemmets oplysninger er opdateret!");
+            } else {
+                System.out.println("Medlemmet findes ikke.");
+            }
+
+        } catch (DateTimeParseException e) {
+            System.out.println("Ugyldig dato. Brug dd-MM-yyyy.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fejl: " + e.getMessage());
+        }
+    }
 
 
 }

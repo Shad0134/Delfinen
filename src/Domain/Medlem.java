@@ -178,5 +178,28 @@ public class Medlem {
 
     }
 
+    public void redigerOplysninger(String nytNavn,
+                                   String nyAdresse,
+                                   LocalDate nyFødselsdato) {
+
+        if (nytNavn == null || nytNavn.isBlank()) {
+            throw new IllegalArgumentException("Navn må ikke være tomt");
+        }
+
+        if (nyAdresse == null || nyAdresse.isBlank()) {
+            throw new IllegalArgumentException("Adresse må ikke være tom");
+        }
+
+        if (nyFødselsdato == null ||
+                nyFødselsdato.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Ugyldig fødselsdato");
+        }
+
+        this.name = nytNavn.trim();
+        this.address = nyAdresse.trim();
+        this.birthdate = nyFødselsdato;
+    }
+
+
 }
 
