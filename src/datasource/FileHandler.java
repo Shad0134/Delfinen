@@ -174,8 +174,32 @@ public class FileHandler {
 
                     String stævnenavn = dele[5];
 
-                    medlem.registrerStævneResultat(tid, disciplin,
-                            distance, placering, dato, stævnenavn);
+
+
+                    try {
+                        medlem.registrerStævneResultat(
+                                tid,
+                                disciplin,
+                                distance,
+                                placering,
+                                dato,
+                                stævnenavn
+                        );
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(
+                                "Advarsel: Stævneresultat kunne ikke indlæses for "
+                                        + medlem.getName()
+                                        + " (medlemsnr. "
+                                        + medlem.getMembershipNumber()
+                                        + "): "
+                                        + e.getMessage()
+                        );
+
+                        System.out.println("Ugyldigt resultat: " + resultatTekst);
+                    }
+
+
                 }
             }
         }
