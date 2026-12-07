@@ -661,6 +661,7 @@ public class UserInterface {
         for (Medlem medlem : controller.getMedlemmer()) {
 
             for (StævneResultat resultat : medlem.getStævneresultater()) {
+                System.out.println("------------------------");
 
                 System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
                 System.out.println("Navn: " + medlem.getName());
@@ -670,6 +671,7 @@ public class UserInterface {
                 System.out.println("Distance: " + resultat.getDistance() + " meter");
                 System.out.println("Tid: " + resultat.getSvømmeTid() + " sek.");
                 System.out.println("Placering: " + resultat.getPlacering());
+                System.out.println("------------------------");
 
                 fundet = true;
             }
