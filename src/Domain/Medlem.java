@@ -274,6 +274,7 @@ public class Medlem {
     }
 
 
+
     public boolean tilmeldKonkurrenceDisciplin(
             SvømmeDisciplin disciplin) {
 
@@ -282,21 +283,18 @@ public class Medlem {
                     "Du skal vælge en gyldig disciplin.");
         }
 
-        if (activityType != ActivityType.KONKURRENCESVØMMER
-                && activityType != ActivityType.MOTIONIST
-                && activityType != ActivityType.AKTIV
-                && activityType != ActivityType.JUNIOR
-                && activityType != ActivityType.SENIOR) {
+        if (activityType != ActivityType.MOTIONIST
+                && activityType != ActivityType.KONKURRENCESVØMMER) {
 
             throw new IllegalArgumentException(
-                    "Denne medlemstype kan ikke tilmeldes konkurrencesvømning.");
+                    "Medlemmet kan ikke tilmeldes konkurrencesvømning.");
         }
 
         if (discipliner.contains(disciplin)) {
             return false;
         }
 
-        if (activityType != ActivityType.KONKURRENCESVØMMER) {
+        if (activityType == ActivityType.MOTIONIST) {
             activityType = ActivityType.KONKURRENCESVØMMER;
         }
 
@@ -304,6 +302,7 @@ public class Medlem {
 
         return true;
     }
+
 
 }
 

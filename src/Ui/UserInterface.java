@@ -177,46 +177,31 @@ public class UserInterface {
         }
         ActivityType activityType;
 
+
         while (true) {
 
-            System.out.println("typen af aktivity");
-            System.out.println("1:PASSIVE");
-            System.out.println("3:MOTIONIST");
-            System.out.println("4:KONKURRENCESVØMMER");
-            System.out.println("5:SENIOR");
-            System.out.println("6:JUNIOR");
-            String inPut = scanner.nextLine();
-            switch (inPut) {
-                case "passive", "PASSIVE", "1", "Passive" -> {
-                    activityType = ActivityType.PASSIVE;
-                    System.out.println("PASSIVE");
-                }
+            System.out.println("Vælg aktivitetstype:");
+            System.out.println("1: PASSIVE");
+            System.out.println("3: MOTIONIST");
+            System.out.println("4: KONKURRENCESVØMMER");
 
-                case "MOTIONIST", "motionist", "Motionist", "3" -> {
-                    activityType = ActivityType.MOTIONIST;
-                    System.out.println("MOTIONIST");
-                }
-                case "KONKURRENCESVØMMER", "Konkurrencesvømmer", "konkurrencesvømmer", "4" -> {
-                    activityType = ActivityType.KONKURRENCESVØMMER;
-                    System.out.println("KONKURRENCESVØMMER");
-                }
-                case "SENIOR", "senior", "Senior", "5" -> {
-                    activityType = ActivityType.SENIOR;
-                    System.out.println("SENIOR");
-                }
-                case "JUNIOR", "Junior", "junior", "6" -> {
-                    activityType = ActivityType.JUNIOR;
-                    System.out.println("JUNIOR");
-                }
-                default -> {
-                    System.out.println("Indtast et valg fra listen");
-                    continue;
-                }
+            String valg = scanner.nextLine();
 
+            if (valg.equals("1")) {
+                activityType = ActivityType.PASSIVE;
+                break;
+
+            } else if (valg.equals("3")) {
+                activityType = ActivityType.MOTIONIST;
+                break;
+
+            } else if (valg.equals("4")) {
+                activityType = ActivityType.KONKURRENCESVØMMER;
+                break;
+
+            } else {
+                System.out.println("Ugyldigt valg. Prøv igen.");
             }
-
-            break;
-
         }
 
 
