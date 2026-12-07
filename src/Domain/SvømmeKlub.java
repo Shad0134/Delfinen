@@ -157,8 +157,6 @@ public class SvømmeKlub {
         return totalindkomst;
     }
 
-    // TODO: Sørg for unikke medlemsnumre
-
     public ArrayList<Medlem> getJuniorKonkurrencesvømmere() {
 
         ArrayList<Medlem> juniorer = new ArrayList<>();

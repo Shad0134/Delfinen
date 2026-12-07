@@ -17,11 +17,6 @@ public class Medlem {
     private ArrayList<TræningsResultat> bedsteTræningsresultater = new ArrayList<>();
     private ArrayList<StævneResultat> stævneResultater = new ArrayList<>();
     private medlemsBetaling betaling;
-    private boolean junior;
-    private boolean senior;
-    private boolean restance;
-    private boolean active;
-
 
     public Medlem(String name, String adresse, int membershipNumber, LocalDate birthdate,
                   ActivityType activityType, LocalDate registrationDato) {
@@ -32,10 +27,6 @@ public class Medlem {
         this.activityType = activityType;
         this.registrationDato = registrationDato;
         this.betaling = new medlemsBetaling(this);
-    }
-
-
-    public Medlem(medlemsType medlemsType, ActivityType activityType, LocalDate now) {
     }
 
     public int age() {

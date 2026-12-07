@@ -181,10 +181,8 @@ public class UserInterface {
 
             System.out.println("typen af aktivity");
             System.out.println("1:PASSIVE");
-            System.out.println("3:MOTIONIST");
-            System.out.println("4:KONKURRENCESVØMMER");
-            System.out.println("5:SENIOR");
-            System.out.println("6:JUNIOR");
+            System.out.println("2:MOTIONIST");
+            System.out.println("3:KONKURRENCESVØMMER");
             String inPut = scanner.nextLine();
             switch (inPut) {
                 case "passive", "PASSIVE", "1", "Passive" -> {
@@ -192,21 +190,13 @@ public class UserInterface {
                     System.out.println("PASSIVE");
                 }
 
-                case "MOTIONIST", "motionist", "Motionist", "3" -> {
+                case "MOTIONIST", "motionist", "Motionist", "2" -> {
                     activityType = ActivityType.MOTIONIST;
                     System.out.println("MOTIONIST");
                 }
-                case "KONKURRENCESVØMMER", "Konkurrencesvømmer", "konkurrencesvømmer", "4" -> {
+                case "KONKURRENCESVØMMER", "Konkurrencesvømmer", "konkurrencesvømmer", "3" -> {
                     activityType = ActivityType.KONKURRENCESVØMMER;
                     System.out.println("KONKURRENCESVØMMER");
-                }
-                case "SENIOR", "senior", "Senior", "5" -> {
-                    activityType = ActivityType.SENIOR;
-                    System.out.println("SENIOR");
-                }
-                case "JUNIOR", "Junior", "junior", "6" -> {
-                    activityType = ActivityType.JUNIOR;
-                    System.out.println("JUNIOR");
                 }
                 default -> {
                     System.out.println("Indtast et valg fra listen");
@@ -214,7 +204,6 @@ public class UserInterface {
                 }
 
             }
-
             break;
 
         }
