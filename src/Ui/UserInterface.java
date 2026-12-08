@@ -45,6 +45,7 @@ public class UserInterface {
             System.out.println("13 : Vis top 5 svømmere");
             System.out.println("14 : Vis alle stævneresultater");
             System.out.println("15 : Rediger medlem");
+            System.out.println("16 : vis kontingenter");
             System.out.println(">");
 
             String input = scanner.nextLine();
@@ -94,6 +95,12 @@ public class UserInterface {
                     break;
                 case "15":
                     redigerMedlem();
+                    break;
+                case "16":
+                    visKontingenter();
+                    break;
+                case "17":
+                    showSwimmingResults();
                     break;
 
             }
@@ -303,11 +310,16 @@ public class UserInterface {
         for (Medlem medlem : controller.getMedlemmer()) {
             System.out.println("Medlemsnummer: " + medlem.getMembershipNumber());
             System.out.println("Navn: " + medlem.getName());
+            System.out.println("Alder: " + medlem.age());
+            if(medlem.isJunior()){
+                System.out.println("Medlemmet er Junior");
+            }else {
+                System.out.println("Medlemmet er Senior");
+            }
             System.out.println("Aktivitetstype : " + medlem.getActivityType());
             System.out.println("Tjekker medlem: " + medlem.getName());
             System.out.println("------------------------------");
         }
-
     }
 
     public void visJuniorhold() {
@@ -462,15 +474,11 @@ public class UserInterface {
         }
     }
 
-// TODO: Indtast medlemsoplysninger
-// TODO: Vis alle medlemmer
-
     public void registrerTræningsTid() {
 
         try {
             System.out.println("Indtast medlemsnummer:");
-            int medlemsnummer =
-                    Integer.parseInt(scanner.nextLine());
+            int medlemsnummer = Integer.parseInt(scanner.nextLine());
 
             System.out.println("Vælg disciplin:");
             System.out.println("1: Butterfly");
@@ -512,12 +520,13 @@ public class UserInterface {
             LocalDate dato = LocalDate.parse(
                     scanner.nextLine(), formatter);
 
-            controller.registrerTræningsTid(
-                    medlemsnummer, disciplin, tid, dato);
+            boolean bedsteTid = controller.registrerTræningsTid(medlemsnummer, disciplin, tid, dato);
 
-            System.out.println("Træningstid registreret!");
-            System.out.println(
-                    "Kun hurtigere tider erstatter den bedste tid.");
+            if(bedsteTid){
+                System.out.println("Træningstiden er blevet registreret. Det er medlemmets bedste tid");
+            }else{
+                System.out.println("Træningstiden er ikke registreret. Medlemmet har allerede en hurtigere tid");
+            }
 
         } catch (DateTimeParseException e) {
             System.out.println("Ugyldig dato. Brug dd-MM-yyyy.");
@@ -719,6 +728,71 @@ public class UserInterface {
         if (!fundet) {
             System.out.println("Ingen stævneresultater registreret.");
         }
+    }
+
+
+    public void showSwimmingResults(){
+
+        System.out.println("Indtast medlemsnummer:");
+        try {int medlemsnummer = Integer.parseInt(scanner.nextLine());
+
+        Medlem medlem = controller.findMedlem(medlemsnummer);
+
+        if (medlem == null) {
+            System.out.println("Medlemmet findes ikke.");
+            return;
+        }
+
+        if (medlem.getActivityType() != ActivityType.KONKURRENCESVØMMER) {
+            System.out.println("Der findes ingen resultater for denne person, da personen ikke er konkurrencesvømmer");
+            return;
+        }
+
+        System.out.println("Navn: " + medlem.getName());
+        System.out.println("Medlemsnummer: " + medlemsnummer);
+
+        System.out.println("------------------------------");
+
+        System.out.println("BEDSTE TRÆNINGSRESULTATER");
+
+        if(medlem.getBedsteTræningsresultater().isEmpty()){
+            System.out.println("Ingen tider registreret");
+        }else{
+            for (TræningsResultat resultat : medlem.getBedsteTræningsresultater()){
+                System.out.println("Svømmedisciplin: " + resultat.getSvømmeDisciplin());
+                System.out.println("Tid: " + resultat.getSvømmeTid());
+                System.out.println("Dato: " + resultat.getDato());
+            }
+        }
+
+        System.out.println("------------------------------");
+
+        System.out.println("STÆVNERESULTAT");
+
+        if(medlem.getStævneresultater().isEmpty()){
+            System.out.println("Ingen stævner registrert");
+
+        }else{
+            for (StævneResultat resultat : medlem.getStævneresultater()){
+                System.out.println("Stævne: " + resultat.getStævneNavn());
+                System.out.println("Placering: " + resultat.getPlacering());
+                System.out.println("Disciplin: " + resultat.getSvømmeDisciplin());
+                System.out.println("Distance: " + resultat.getDistance());
+                System.out.println("Tid: " + resultat.getSvømmeTid());
+                System.out.println("Dato: " + resultat.getDato());
+
+            }
+        }
+
+        System.out.println("------------------------------");
+
+
+
+        }catch (NumberFormatException e) {
+            System.out.println("Fejl: Du skal indtaste et gyldigt medlemsnummer.");
+        }
+
+
     }
 
     public void redigerMedlem() {

@@ -40,6 +40,4 @@ public class medlemsBetaling {
     }
 
 
-//Når årets kontingent ikke er registreret som betalt.
-// Et nyt medlem står som ikke-betalt, indtil kassereren registrerer betalingen.
 }

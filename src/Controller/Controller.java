@@ -67,10 +67,6 @@ public class Controller {
         svømmeKlub = fileHandler.readSwimmerFromFile();
     }
     public double getTotalIndkomst() {
-
-        System.out.println("Antal medlemmer: "
-                + svømmeKlub.getMedlemmer().size());
-
         return svømmeKlub.totalIndkomst();
     }
 
@@ -100,7 +96,7 @@ public class Controller {
         return svømmeKlub.getSeniorKonkurrencesvømmere();
     }
 
-    public void registrerTræningsTid(int medlemsnummer,
+    public boolean registrerTræningsTid(int medlemsnummer,
                                      SvømmeDisciplin disciplin,
                                      double tid,
                                      LocalDate dato) {
@@ -111,7 +107,7 @@ public class Controller {
             throw new IllegalArgumentException("Medlem findes ikke");
         }
 
-        medlem.registrerTræningsTid(disciplin, tid, dato);
+        return medlem.registrerTræningsTid(disciplin, tid, dato);
     }
 
     public ArrayList<Medlem> getRestance(){

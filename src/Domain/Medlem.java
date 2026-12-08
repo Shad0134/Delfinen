@@ -209,7 +209,7 @@ public class Medlem {
         return new ArrayList<>(discipliner);
     }
 
-    public void registrerTræningsTid(SvømmeDisciplin disciplin,
+    public boolean registrerTræningsTid(SvømmeDisciplin disciplin,
                                      double tid, LocalDate dato) {
 
         if (activityType != ActivityType.KONKURRENCESVØMMER) {
@@ -239,16 +239,15 @@ public class Medlem {
 
                 if (tid < gammeltResultat.getSvømmeTid()) {
                     bedsteTræningsresultater.set(i, nytResultat);
+                    return true;
                 }
 
-                return;
+                return false;
             }
         }
 
         bedsteTræningsresultater.add(nytResultat);
-
-
-
+        return true;
     }
 
     public void redigerOplysninger(String nytNavn,
