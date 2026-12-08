@@ -6,9 +6,9 @@
 
 | Fornavn | GitHub-brugernavn |
 |---|---|
-| Victor Thyboe | [vith1002] |
-| Hamza Abdi Awale| [hamza2200AW] |
-| Navn | [Brugernavn] |
+| Victor | [vith1002] |
+| Hamza | [hamza2200AW] |
+| Shabnam | [Shabnam-La-2026] |
 | Shad | [Shad0134] |
 
 ## Scrum-board
