@@ -9,7 +9,7 @@
 | Victor Thyboe | [vith1002] |
 | Hamza Abdi Awale| [hamza2200AW] |
 | Navn | [Brugernavn] |
-| Navn | [Brugernavn] |
+| Shad | [Shad0134] |
 
 ## Scrum-board
 
