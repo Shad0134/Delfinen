@@ -11,10 +11,6 @@
 | Shabnam | [Shabnam-La-2026] |
 | Shad | [Shad0134] |
 
-## Scrum-board
-
-[Indsæt link til board]
-
 ## Sådan startes programmet
 
 1. Klon repository fra GitHub.
