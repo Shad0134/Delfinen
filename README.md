@@ -7,7 +7,7 @@
 | Fornavn | GitHub-brugernavn |
 |---|---|
 | Victor Thyboe | [vith1002] |
-| Navn | [Brugernavn] |
+| Hamza Abdi Awale| [hamza2200AW] |
 | Navn | [Brugernavn] |
 | Navn | [Brugernavn] |
 
